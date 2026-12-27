@@ -90,12 +90,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1798388522,
+          "version": "0.1.1",
+          "publishTimestamp": 1798394100,
           "source": {
             "type": "git",
             "url": "https://github.com/gugewang76-ops/dsh-phaselens",
-            "commit": "7a645163401ef5e47225e235c7dc61a6643174aa"
+            "commit": "dcd9b6c0056d1f5cb65967091796d0e7e99adc02"
           },
           "engines": {
             "dsh": ">=0.3.0-rc.3 <0.4.0"
