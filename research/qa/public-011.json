@@ -1,0 +1,36 @@
+{
+  "release": "https://github.com/gugewang76-ops/dsh-phaselens/releases/tag/v0.1.1",
+  "version": "v0.1.1",
+  "commit": "dcd9b6c0056d1f5cb65967091796d0e7e99adc02",
+  "published": "2026-12-27T17:54:50Z",
+  "publicDownloads": {
+    "windows": true,
+    "linux": true
+  },
+  "files": [
+    {
+      "digest": "sha256:abfe3fe6e2381cb01c39cf4718a927e5a7c3bda948ddb5e9c5eadbb54d0ead22",
+      "name": "dsh-phaselens-0.1.1.tgz",
+      "size": 20660044
+    },
+    {
+      "digest": "sha256:b33cfdaa8fe6a81948f1962ca57394ff07c35eb04ed79b25478f4f939408763a",
+      "name": "PhaseLens.html",
+      "size": 27620251
+    },
+    {
+      "digest": "sha256:5296e99039da527dd6920c7c4dc23a04c08f8c3f202667dbc942176be6c98e54",
+      "name": "SHA256SUMS.txt",
+      "size": 171
+    }
+  ],
+  "activeIndex": {
+    "url": "https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json",
+    "asOf": "199172130f0c11ca0d103b734de530eb8acd83ca",
+    "sha256": "218d8b4b2e4e2029164b83ae4ce3ba75b62b39b46bc867a11c76d2b39ee6ff14",
+    "icon": "https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/dcd9b6c0056d1f5cb65967091796d0e7e99adc02/assets/icon.png",
+    "iconSha256": "ee431a379c7e9adbd743ce12d63821f620504a15578b25cfae76b3bb3628eb75"
+  },
+  "communitySubmission": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27264",
+  "marketIsCustomSource": true
+}

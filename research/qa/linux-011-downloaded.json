@@ -1,0 +1,47 @@
+{
+  "prefix": "linux-011-downloaded",
+  "target": "smoke",
+  "logs": [
+    [
+      "PASS",
+      "linux-011-downloaded",
+      "initial",
+      "1320x966",
+      "startup ms",
+      19807,
+      "to graph after DOM/open",
+      914,
+      "two frames",
+      10,
+      "worker events",
+      1
+    ],
+    [
+      "PASS Lhx3 203/400 at the 50.75% midpoint, mouse reference count 3824"
+    ],
+    [
+      "PASS reference sets, selection, zoom, tracks and UniProt lookup"
+    ],
+    [
+      "PASS finished",
+      "linux-011-downloaded",
+      "errors",
+      0,
+      "warnings",
+      2,
+      "transport calls",
+      9,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 1,
+  "external": [],
+  "requests": 9,
+  "warnings": [
+    "[connection] generation is still not ready after 3000ms",
+    "[connection] connection lost, retry #1"
+  ],
+  "failures": [],
+  "ok": true
+}

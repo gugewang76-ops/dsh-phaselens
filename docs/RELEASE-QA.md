@@ -2,6 +2,22 @@
 
 本版对照以 UniProtKB 2026_04 人和小鼠审阅主序列为准。适用范围、三个原始程序的安装、运行速度和资源见 [Windows 部署与计算验证](WINDOWS.md)。[首发版的独立验收记录](ARCHIVE-010.md)保留供版本对照。
 
+## 公开地址的复验
+
+2026-12-27 UTC 发布 [0.1.1](https://github.com/gugewang76-ops/dsh-phaselens/releases/tag/v0.1.1)。实际安装提交为 [dcd9b6c005](https://github.com/gugewang76-ops/dsh-phaselens/commit/dcd9b6c0056d1f5cb65967091796d0e7e99adc02)。公开[安装包](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz)、[离线页](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/PhaseLens.html)和[校验文件](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/SHA256SUMS.txt)分别从 Windows 和 Linux 下载，均与已测构建一致。可使用[发布校验记录](../research/qa/public-011.json)核对哈希和大小。
+
+- [Windows 原生「发现」](../research/qa/win32-011-market.json)中，添加[作者索引](https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json)，搜索 11 个词，确认完整 Git 提交后安装并立即启用。通过 Lhx3 分档、STX3 复核提示、FUS、刷新、G3BP1 和移除测试。发布后原始地址的部分缓存曾返回 0.1.0。首次检测到旧提交时中止，索引刷新后重新安装成功。[含 PNG 图标的复测](../research/qa/win32-011-market-icon.json)加载 512 像素图标，从确认到启用约 8.9 秒。该次浏览器记录的外部域名 raw.githubusercontent.com 用于市场图标。
+- [另一种插件市场](../research/qa/dshmarket-011.json)使用 Windows DSH 0.3.0-rc.5 配合 [dshmarket 1.89.1](https://www.npmjs.com/package/dshmarket/v/1.89.1)，在市场的「高级 → 插件目录」添加同一索引。12 个词全部命中，含「凝聚镜」「dsh-phaselens」「相分离」「无膜细胞器」「IDR」和「LLPS」。点击「确认安装」，约 10.9 秒后观察到完成状态，刷新后核对方法页 0.1.1 和人源 G3BP1 的 0.900。随后在临时配置分别卸载。此处的来源是用户添加的目录。未对外部市场的公共目录作本地修改。
+- [Windows 发行网址](../research/qa/win32-011-public.json)和[不含 Git 的测试 PATH](../research/qa/win32-011-url-no-git.json)都用公开的 tgz 地址安装成功。前者还核对了跨库查询和四项工具往返。使用 tgz 无需配置作者索引。
+- [Linux 发行网址](../research/qa/linux-011-public.json)首次尝试在 HEAD 请求重复失败后由 180 秒测试限制终止。匿名下载正常，随后同一 URL 重试通过安装、联网查询、模拟模型的工具协议和卸载。另有[先下载再本地安装](../research/qa/linux-011-downloaded.json)的检查。这两轮 Linux 启动均有短暂的 DSH 连接重试警告，最终完成。
+
+### 已安装 dshmarket 的用户
+
+1. 在 DSH 左侧打开「插件」，滚动到「已安装插件」，点列表里的「插件市场」。
+2. 找到插件详情内的市场配置，展开「高级」，在「插件目录」点「添加目录」，填写 [index.json](https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json) 的完整地址并确认。
+3. 返回左侧「插件市场 → 发现」，搜索“凝聚镜”。核对来源「凝聚镜 · 作者索引」、开发者 gugewang76-ops 和版本 0.1.1。展开安装命令核对固定提交。确认后按提示刷新。
+4. 若没有 Git 或不能访问 GitHub，可使用已下载并校验的本地包。安装后选择侧栏即可。原生「插件 → 发现」是[独立入口](../README.md#安装)。
+
 ## 数值与证据
 
 - Windows 原生环境完成 [metapredict](../research/qa/win32-011-reference-meta.json)、[catGRANULE 2.0 序列模型](../research/qa/win32-011-reference-cat.json)及 [PSAP](../research/qa/win32-011-reference-psap.json) 对照。前两项覆盖 37,608 条蛋白的 21,223,316 个残基。PSAP 使用固定的 20,372 条人蛋白集合。数据不同的输入没有沿用母序列的分数。
@@ -66,10 +82,10 @@
 | 清空后闲置 10 秒 | 934.70 | 947.81 | 943.29 |
 | 闲置后相对初始差值 | -1.61 | 12.62 | 0.15 |
 
-三轮中，打开 G3BP1 后增加 132.2 至 163.9 MiB。满批次运行与单条长序列测试结束，清空会话并闲置 10 秒后，相对初始差值为 -1.6 至 12.6 MiB。 每个合成批次含 200,000 个残基，批次间清空会话。这一统计含宿主开销，与 Python 或 Node 单进程峰值工作集的口径不同。采样不能保证捕捉所有瞬时峰值，也不能排除长期使用的额外增长。
+三轮中，打开 G3BP1 后增加 132.2 至 163.9 MiB。满批次运行与单条长序列测试结束，清空会话并闲置 10 秒后，相对初始差值为 -1.6 至 12.6 MiB。每个合成批次含 200,000 个残基，批次间清空会话。这一统计含宿主开销，与 Python 或 Node 单进程峰值工作集的口径不同。采样不能保证捕捉所有瞬时峰值，也不能排除长期使用的额外增长。
 
 [第 1 轮](../research/qa/win32-011-memory-1-private.json) · [第 2 轮](../research/qa/win32-011-memory-2-private.json) · [第 3 轮](../research/qa/win32-011-memory-3-private.json)
 
-## 分发途径
+## 作者目录和公共目录的区别
 
-[作者索引](https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json)与第三方[社区目录收录申请](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27264)各自维护。安装时请核对仓库和版本。进入社区目录需等待该目录的审核和索引更新。
+[作者索引](https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json)与第三方[社区目录收录申请](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27264)各自维护。安装时请核对仓库和版本。[社区公共目录](https://github.com/dsh-market/dsh-market#submit-your-plugin)单独审核并同步收录结果。上面的两条检索路径均显式添加作者索引。

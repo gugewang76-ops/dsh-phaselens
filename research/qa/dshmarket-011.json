@@ -1,0 +1,67 @@
+{
+  "market": "dshmarket@1.89.1",
+  "host": "Windows DSH Desktop 0.3.0-rc.5",
+  "source": "https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json",
+  "catalog": "user",
+  "searches": [
+    {
+      "word": "凝聚镜",
+      "found": true
+    },
+    {
+      "word": "LLPS",
+      "found": true
+    },
+    {
+      "word": "IDR",
+      "found": true
+    },
+    {
+      "word": "PhaseLens",
+      "found": true
+    },
+    {
+      "word": "metapredict",
+      "found": true
+    },
+    {
+      "word": "PSAP",
+      "found": true
+    },
+    {
+      "word": "无膜细胞器",
+      "found": true
+    },
+    {
+      "word": "catGRANULE",
+      "found": true
+    },
+    {
+      "word": "相分离",
+      "found": true
+    },
+    {
+      "word": "蛋白质",
+      "found": true
+    },
+    {
+      "word": "固有无序区",
+      "found": true
+    },
+    {
+      "word": "dsh-phaselens",
+      "found": true
+    }
+  ],
+  "icon": [
+    {
+      "ok": true,
+      "width": 512
+    }
+  ],
+  "commit": "dcd9b6c0056d1f5cb65967091796d0e7e99adc02",
+  "version": "0.1.1",
+  "installMs": 10881,
+  "afterReload": "PhaseLens 0.1.1, G3BP1, 0.900",
+  "ok": true
+}

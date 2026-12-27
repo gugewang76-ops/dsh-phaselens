@@ -1,6 +1,6 @@
 # 验收、复现与维护
 
-[公开下载、发现页启用和 Windows 内存验收](RELEASE-QA.md) · [安装指南](../README.md#安装)
+[DSH 插件市场、自定义目录、公开下载和 Windows 内存验收](RELEASE-QA.md) · [安装指南](../README.md#安装)
 
 ## 已检查范围
 

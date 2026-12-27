@@ -1,0 +1,71 @@
+{
+  "prefix": "win32-011-public",
+  "target": "review",
+  "logs": [
+    [
+      "PASS",
+      "win32-011-public",
+      "initial",
+      "1320x966",
+      "startup ms",
+      10160,
+      "to graph after DOM/open",
+      314,
+      "two frames",
+      69,
+      "worker events",
+      1
+    ],
+    [
+      "DisProt non-overlapping display spans",
+      3
+    ],
+    [
+      "DisProt matched disorder",
+      16
+    ],
+    [
+      "live UI",
+      "[{\"kind\":\"mlo\",\"id\":\"Q13283\",\"status\":\"ok\",\"n\":17,\"ms\":2301},{\"kind\":\"papers\",\"id\":\"\",\"status\":\"ok\",\"n\":8,\"ms\":1849},{\"kind\":\"phase\",\"id\":\"Q13283\",\"status\":\"empty\",\"n\":0,\"ms\":1656},{\"kind\":\"phase\",\"id\":\"P35637\",\"status\":\"ok\",\"n\":1,\"ms\":1171},{\"kind\":\"dis\",\"id\":\"P04637\",\"status\":\"ok\",\"n\":63,\"ms\":2035},{\"kind\":\"members\",\"id\":\"\",\"status\":\"ok\",\"n\":25,\"ms\":1806}]"
+    ],
+    [
+      "DSH fixture",
+      {
+        "tools": [
+          "phaselens_analyze",
+          "phaselens_atlas",
+          "phaselens_evidence",
+          "phaselens_lookup"
+        ],
+        "validated": [
+          "lookup",
+          "analyze",
+          "evidence",
+          "atlas"
+        ],
+        "skill": true
+      }
+    ],
+    [
+      "PASS real DSH sidebar, draft, skill, four tool round trips with local mock and panel re-entry"
+    ],
+    [
+      "PASS finished",
+      "win32-011-public",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      15,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 1,
+  "external": [],
+  "requests": 15,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

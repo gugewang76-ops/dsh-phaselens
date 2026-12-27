@@ -1,0 +1,63 @@
+{
+  "prefix": "win32-011-market",
+  "target": "market",
+  "logs": [
+    [
+      "PASS real discovery queries",
+      [
+        "凝聚镜",
+        "PhaseLens",
+        "LLPS",
+        "PSAP",
+        "metapredict",
+        "catGRANULE",
+        "无膜细胞器",
+        "IDR",
+        "相分离",
+        "蛋白质",
+        "固有无序区"
+      ]
+    ],
+    [
+      "PASS enabled from fixed Git revision",
+      "dcd9b6c0056d1f5cb65967091796d0e7e99adc02",
+      "install and enable ms",
+      12052
+    ],
+    [
+      "PASS",
+      "win32-011-market",
+      "initial",
+      "1320x966",
+      "startup ms",
+      31498,
+      "to graph after DOM/open",
+      213,
+      "two frames",
+      33,
+      "worker events",
+      1
+    ],
+    [
+      "PASS market installation, 0.1.1, Lhx3, STX3, FUS, reload and G3BP1"
+    ],
+    [
+      "PASS finished",
+      "win32-011-market",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      16,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 2,
+  "external": [],
+  "requests": 16,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}
