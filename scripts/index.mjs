@@ -21,8 +21,8 @@ const data={
  },
  plugins:[{
    name:pkg.name,title,description:{
-      zh:'本地预测蛋白质固有无序区与相分离倾向，检索 LLPS 和无膜细胞器记录，对照逐残基图谱并导出表格。',
-      en:'Predict protein disorder and phase separation propensity locally, query LLPS and membraneless organelle records, compare profiles and export tables.'
+      zh:'本地预测蛋白质固有无序区（IDR）与相分离倾向，检索 LLPS 和无膜细胞器，批量对照图谱。含 metapredict、catGRANULE 2.0 序列模型及人类 PSAP 参考值。',
+      en:'Predict protein disorder (IDR) and LLPS propensity with metapredict and sequence-based catGRANULE 2.0. Check human PSAP reference scores, search membraneless organelles and compare profiles.'
    },
    keywords:[...new Set([...pkg.keywords,'无序区','液液相分离','凝聚体','相分离预测','无序预测','PSAP','GO','MLOsMetaDB','UniProt','FASTA','disorder','MLO'])],
    author:pkg.author,icon,homepage:pkg.homepage,repository:{url:repo},
