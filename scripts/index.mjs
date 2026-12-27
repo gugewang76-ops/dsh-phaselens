@@ -21,8 +21,8 @@ const data={
  },
  plugins:[{
    name:pkg.name,title,description:{
-      zh:'本地预测蛋白质固有无序区（IDR）与相分离倾向，检索 LLPS 和无膜细胞器，批量对照图谱。含 metapredict、catGRANULE 2.0 序列模型及人类 PSAP 参考值。',
-      en:'Predict protein disorder (IDR) and LLPS propensity with metapredict and sequence-based catGRANULE 2.0. Check human PSAP reference scores, search membraneless organelles and compare profiles.'
+      zh:'凝聚镜 PhaseLens 在本地预测蛋白质固有无序区（IDR）与相分离倾向，检索 LLPS 和无膜细胞器，批量对照图谱。含 metapredict、catGRANULE 2.0 序列模型及人类 PSAP 参考值。',
+      en:'PhaseLens (凝聚镜) predicts protein disorder (IDR) and LLPS propensity with metapredict V3/V2 and sequence-based catGRANULE 2.0. Check human PSAP reference scores, search membraneless organelles and compare profiles.'
    },
    keywords:[...new Set([...pkg.keywords,'无序区','液液相分离','凝聚体','相分离预测','无序预测','PSAP','GO','MLOsMetaDB','UniProt','FASTA','disorder','MLO'])],
    author:pkg.author,icon,homepage:pkg.homepage,repository:{url:repo},
@@ -35,5 +35,9 @@ const {parseMarketIndex,marketInstallTarget}=await import(pathToFileURL(validato
 const checked=parseMarketIndex(data,url),p=checked.plugins[0]
 const target=marketInstallTarget(p.name,p.versions[0])
 assert.equal(target.spec,'git+'+repo+'.git#'+commit)
+// The community market indexes package names and descriptions, not the localized title.
+for(const term of ['凝聚镜','PhaseLens','LLPS','IDR','PSAP','metapredict','catGRANULE','相分离','无膜细胞器','蛋白质','固有无序区']){
+  assert(data.plugins[0].description.zh.includes(term))
+}
 console.log('DSH index validated',pkg.version,target.spec)
 if(!process.argv.includes('--check-only'))await writeFile('index.json',JSON.stringify(data,null,2)+'\n')

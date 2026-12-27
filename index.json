@@ -40,8 +40,8 @@
         "en": "PhaseLens · 凝聚镜"
       },
       "description": {
-        "zh": "本地预测蛋白质固有无序区（IDR）与相分离倾向，检索 LLPS 和无膜细胞器，批量对照图谱。含 metapredict、catGRANULE 2.0 序列模型及人类 PSAP 参考值。",
-        "en": "Predict protein disorder (IDR) and LLPS propensity with metapredict and sequence-based catGRANULE 2.0. Check human PSAP reference scores, search membraneless organelles and compare profiles."
+        "zh": "凝聚镜 PhaseLens 在本地预测蛋白质固有无序区（IDR）与相分离倾向，检索 LLPS 和无膜细胞器，批量对照图谱。含 metapredict、catGRANULE 2.0 序列模型及人类 PSAP 参考值。",
+        "en": "PhaseLens (凝聚镜) predicts protein disorder (IDR) and LLPS propensity with metapredict V3/V2 and sequence-based catGRANULE 2.0. Check human PSAP reference scores, search membraneless organelles and compare profiles."
       },
       "keywords": [
         "dsh-plugin",
