@@ -1,0 +1,39 @@
+// The index must point at a released commit, so it is generated after that commit.
+import {readFile,writeFile} from 'node:fs/promises'
+import {pathToFileURL} from 'node:url'
+import {resolve} from 'node:path'
+import assert from 'node:assert/strict'
+const pkg=JSON.parse(await readFile('package.json','utf8'))
+const repo='https://github.com/gugewang76-ops/dsh-phaselens'
+const url='https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json'
+const commit=process.argv[2],publishTimestamp=Number(process.argv[3])
+assert(/^[0-9a-f]{40}$/.test(commit),'A full release commit is required')
+assert(Number.isSafeInteger(publishTimestamp)&&publishTimestamp>0&&publishTimestamp<=Date.now()/1000,'Provide publication time in Unix seconds')
+assert(pkg.dsh?.bundle&&!pkg.private&&pkg.name==='dsh-phaselens'&&pkg.author==='gugewang76-ops')
+const icon='data:image/svg+xml;base64,'+(await readFile('assets/icon.svg')).toString('base64')
+const title={zh:'凝聚镜 · PhaseLens',en:'PhaseLens · 凝聚镜'}
+const data={
+ format:1,title:{zh:'凝聚镜 · 作者索引',en:'PhaseLens · Author index'},
+ description:{zh:'由 gugewang76-ops 发布的凝聚镜 DSH 插件。',en:'Public PhaseLens releases by gugewang76-ops.'},
+ metadata:{
+   categories:{tools:{title:{zh:'工具与能力',en:'Tools'}}},
+   labels:{protein:{title:{zh:'蛋白质',en:'Proteins'}},research:{title:{zh:'生物信息学',en:'Bioinformatics'}}}
+ },
+ plugins:[{
+   name:pkg.name,title,description:{
+      zh:'本地预测蛋白质固有无序区与相分离倾向，检索 LLPS 和无膜细胞器记录，对照逐残基图谱并导出表格。',
+      en:'Predict protein disorder and phase separation propensity locally, query LLPS and membraneless organelle records, compare profiles and export tables.'
+   },
+   keywords:[...new Set([...pkg.keywords,'无序区','液液相分离','凝聚体','相分离预测','无序预测','PSAP','GO','MLOsMetaDB','UniProt','FASTA','disorder','MLO'])],
+   author:pkg.author,icon,homepage:pkg.homepage,repository:{url:repo},
+   metadata:{category:'tools',labels:['protein','research']},
+   versions:[{version:pkg.version,publishTimestamp,source:{type:'git',url:repo,commit},engines:pkg.engines}]
+ }]
+}
+const validator=process.env.PL_MARKET_VALIDATOR||resolve(process.env.W||'.work','runtime/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js')
+const {parseMarketIndex,marketInstallTarget}=await import(pathToFileURL(validator).href)
+const checked=parseMarketIndex(data,url),p=checked.plugins[0]
+const target=marketInstallTarget(p.name,p.versions[0])
+assert.equal(target.spec,'git+'+repo+'.git#'+commit)
+console.log('DSH index validated',pkg.version,target.spec)
+if(!process.argv.includes('--check-only'))await writeFile('index.json',JSON.stringify(data,null,2)+'\n')

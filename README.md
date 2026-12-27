@@ -1,0 +1,65 @@
+# 凝聚镜 · PhaseLens
+
+**在 DeepSeek Harness 里读蛋白序列、比较固有无序区和相分离倾向、追查无膜细胞器中的实验证据。** 支持 Windows。模型和人鼠参考数据随包提供，日常分析不需要 Python、GPU 或 API 密钥。
+
+[下载 DSH 插件](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/dsh-phaselens-0.1.0.tgz)　·　[下载独立离线页](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/PhaseLens.html)　·　[校验值](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/SHA256SUMS.txt)　·　[Windows 实测](docs/WINDOWS.md)　·　[方法与局限](METHODS.md)　·　[33 项资源与许可](SOURCES.md)
+
+![人源 G3BP1 的区段、相分离倾向和参考排名](screenshots/01-protein.png)
+
+## 安装
+
+支持 DSH 0.3.0-rc.3 起的 0.3 系列，当前实测覆盖范围见[验证记录](docs/QA.md)。请选择一种入口。
+
+**从 DSH 的「发现」安装。** 在「插件」页找到「实验性插件」，开启「自定义插件索引」。进入「发现 → 添加索引源」，填写下方地址。在此索引内搜索“凝聚镜”“PhaseLens”或“LLPS”，核对来源及版本后点「安装」。这是本项目的作者索引，与第三方公共目录分开维护。[DSH 官方索引指南](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)
+
+```text
+https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json
+```
+
+**直接装发行包。** 在 DSH 已加入 PATH 的终端中执行下面的命令，或先[下载压缩包](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/dsh-phaselens-0.1.0.tgz)，再将命令中的 URL 换成下载文件的完整路径。安装后打开侧栏的「凝聚镜」。若尚未出现，请完整退出 DSH 后重新打开，并确认使用同一配置。
+
+```powershell
+dsh plugin add https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/dsh-phaselens-0.1.0.tgz
+```
+
+**直接试用。** 将 [PhaseLens.html](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/PhaseLens.html) 完整下载到本机，用新版 Edge 或 Chrome 打开。内置相同分析、图谱、批量比较和导出能力。在线专库查询和对话工具需要 DSH 版。
+
+## 用三分钟试一遍
+
+1. **读一条蛋白。** 打开人 G3BP1（Q13283）。点右侧的 140–342，观察同一区段的无序分数、局部倾向和电荷。点击「放大选区」，或在图下直接输入 140–342。方向键逐位移动，Shift 加方向键连续选取，Enter 选中当前位置，Esc 清除选区。
+2. **看分数的参照。** 点紫色的相分离倾向卡片，分别看人和小鼠参考分布。人类集合 20,372 条记录中 1,433 条的分数达到或超过 0.900。点「轨道」叠加 V2、疏水性、熵、低复杂度或一条经逐位核对的外部分数。
+3. **核对证据。** 在下方「定位证据」检查 GO 关系、证据码、提交方与 PMID。打开「跨库检索」，逐个选取 MLOsMetaDB、PhaSePro、MobiDB、InterPro、AlphaFold DB 或已有关联编号的 DisProt。选中 FUS 可查看 PhaSePro 的来源区段，选中 TP53 可核对 DisProt 无序证据。题录按需从 Europe PMC 读取。
+4. **从无膜细胞器反查。** 到「凝聚体图谱」，在人类、全部依据下比较应激颗粒和 P 小体。内置精确 GO 术语分别有 98 和 95 个成员，交集 23 个。点交集、单侧或一个蛋白，查看成员、导出或加入批量比较。「LLPS 角色」可按分类及来源筛选。「在线专库」可按标签、物种、角色反查 MLOsMetaDB。
+5. **比较一组蛋白。** 在「批量比较」载入 16 条示例或导入多个编号、FASTA。可在散点图空白处拖选，或点范围按钮输入上下限。明细、轨道对照与所选 CSV 同步更新。同坐标条目可在右侧切换。可随时停止并继续未完成的计算。
+
+![人细胞应激颗粒与 P 小体的精确术语交集](screenshots/03-condensates.png)
+
+![按相对长度并排对照八条蛋白的默认无序区与局部倾向](screenshots/05-profiles.png)
+
+更多界面见[选区解读](screenshots/02-selection.png)、[可交互散点图](screenshots/04-scatter.png)、[参考集分布](screenshots/06-reference.png)、[LLPS 角色](screenshots/07-roles.png)和[深色轨道对照](screenshots/08-dark.png)。
+
+## 覆盖范围与限制
+
+| 功能 | 当前版本 |
+|---|---|
+| 本地逐位分析 | metapredict 3.1.1 V3 与 V2，catGRANULE 2.0 的 ONLY_PHYSCHEM 序列模型，组成、电荷、疏水性、Shannon 熵和低复杂度 |
+| PSAP | 20,372 条人类参考序列同批预计算。小鼠、外查序列及自定义输入不套用参考分数 |
+| 本地资料 | UniProtKB 2026_04 的 37,714 条审阅人鼠主条目、380,384 个位置注释。37,608 条可联合计算。GO 2026-08-05 的 9,702 条注释和 21 个有成员的精确术语 |
+| LLPS 角色 | PPMC-lab 的 2,876 条角色与对照记录。674 条关联本地人鼠编号，其余按历史索引查阅。可按五个原始整理来源筛选 |
+| 输入及导出 | 标准氨基酸，21–50,000 aa，单批最多 120 条、200,000 aa。导出 SVG、PNG、逐残基 TSV、GO 或成员 TSV、CSV、FASTA 和 Markdown。位置从 1 开始，首尾均计入 |
+| DSH 对话 | 附带 phaselens 技能与四个只读工具。可请求“用凝聚镜分析人 G3BP1（Q13283），分开说明预测、角色和 GO 证据”，或“比较人类应激颗粒和 P 小体的共同成员” |
+
+**不要把模型分数当作细胞内发生概率。** 预测的固有无序、定位、被招募到凝聚体、在特定条件下形成液滴和独立驱动作用应分别判断。空记录也不能证明阴性。角色整理集的对照不代表已证实不发生相分离。实施细节、数据范围、训练重叠风险和坐标处理见[方法说明](METHODS.md)。
+
+用户输入的序列在面板的浏览器内计算。在线按钮只请求所选公共编号或筛选条件。导出的文件、用户主动发出的对话和外部链接有各自的数据边界，详见[隐私说明](PRIVACY.md)。本插件用于科研参考。
+
+## 维护与引用
+
+- [设计与验收依据](docs/设计与验收.md) · [测试和复现](docs/QA.md) · [Windows 原程序结果](research/windows/results/scores.tsv)
+- [算法、数据库、版本和授权](SOURCES.md) · [完整第三方声明](NOTICES.md) · [发行说明](LICENSE.md)
+- 卸载命令为 `dsh plugin remove dsh-phaselens`。卸载不删除已导出的文件。
+- 收录用位图见 [icon.png](assets/icon.png)，[screenshots.json](screenshots.json) 指向 8 张真实界面截图。无需 npm 运行时依赖或安装脚本。
+
+## English
+
+PhaseLens is a Chinese-language protein analysis sidebar for DeepSeek Harness. Use a UniProt accession or local FASTA to view intrinsic disorder, sequence-based LLPS propensity, evidence and comparative residue plots. The sequence models run locally. PSAP is available only for its frozen human cohort. Optional database calls use public identifiers or filters. A standalone offline HTML build is available on the [release page](https://github.com/gugewang76-ops/dsh-phaselens/releases/tag/v0.1.0). The scores are research aids and do not establish phase separation in a given biological setting.

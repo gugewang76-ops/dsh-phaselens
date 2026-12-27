@@ -1,0 +1,721 @@
+[
+  {
+    "name": "metapredict",
+    "area": "无序预测",
+    "mode": "实算",
+    "permission": "MIT",
+    "download": "程序包",
+    "api": "仅本地接口",
+    "note": "3.1.1 的 V3 和 V2 权重在设备端计算。V3 为主结果，V2 为同系列模型对照。默认划区沿用 3.1.1 参数。",
+    "links": [
+      [
+        "本地说明",
+        "https://metapredict.readthedocs.io/en/latest/getting_started.html"
+      ],
+      [
+        "MIT 原文",
+        "https://github.com/idptools/metapredict/blob/master/LICENSE"
+      ],
+      [
+        "系统说明",
+        "https://metapredict.readthedocs.io/en/latest/usage/troubleshooting.html"
+      ]
+    ]
+  },
+  {
+    "name": "IUPred3",
+    "area": "无序预测",
+    "mode": "索引",
+    "permission": "限学术内部",
+    "download": "学术申请",
+    "api": "按编号预测",
+    "note": "官网有按登录号查询的 REST。本地包填表获取，不得转发或提供给他人，商用另洽。",
+    "links": [
+      [
+        "接口说明",
+        "https://iupred3.elte.hu/help_new"
+      ],
+      [
+        "学术条款",
+        "https://iupred3.elte.hu/license_new"
+      ],
+      [
+        "申请页",
+        "https://iupred3.elte.hu/download_new"
+      ]
+    ]
+  },
+  {
+    "name": "AIUPred",
+    "area": "无序预测",
+    "mode": "索引",
+    "permission": "限学术内部",
+    "download": "代码及权重",
+    "api": "按编号预测",
+    "note": "GET 要求 UniProt 编号。本地包受学术许可约束，禁止转发。商业使用另洽 ELTE。",
+    "links": [
+      [
+        "接口说明",
+        "https://aiupred.elte.hu/help"
+      ],
+      [
+        "学术条款",
+        "https://github.com/doszilab/AIUPred/blob/master/LICENSE.md"
+      ],
+      [
+        "打包信息",
+        "https://github.com/doszilab/AIUPred/blob/master/pyproject.toml"
+      ]
+    ]
+  },
+  {
+    "name": "ANCHOR2",
+    "area": "结合预测",
+    "mode": "索引",
+    "permission": "随宿主核实",
+    "download": "宿主学术申请",
+    "api": "宿主有接口",
+    "note": "IUPred2A 和 IUPred3 有此预测选项。未确认独立 REST 或各包覆盖范围，与 AIUPred-binding 区分。",
+    "links": [
+      [
+        "宿主选项",
+        "https://iupred2a.elte.hu/help"
+      ],
+      [
+        "学术条款",
+        "https://iupred2a.elte.hu/license_new"
+      ],
+      [
+        "宿主下载",
+        "https://iupred2a.elte.hu/download"
+      ]
+    ]
+  },
+  {
+    "name": "MobiDB-lite 4",
+    "area": "无序预测",
+    "mode": "索引",
+    "permission": "组件待核",
+    "download": "程序包",
+    "api": "仅本地接口",
+    "note": "有 Python、命令行和容器。代码 GPL v2，服务目录另标非商业禁止演绎。可从跨库检索查阅 MobiDB 注释。",
+    "links": [
+      [
+        "官方仓库",
+        "https://github.com/BioComputingUP/MobiDB-lite"
+      ],
+      [
+        "代码许可",
+        "https://raw.githubusercontent.com/BioComputingUP/MobiDB-lite/main/LICENSE"
+      ],
+      [
+        "服务目录",
+        "https://www.elixir-italy.org/services/mobidb-lite/"
+      ]
+    ]
+  },
+  {
+    "name": "catGRANULE 2.0",
+    "area": "相分离预测",
+    "mode": "实算",
+    "permission": "代码 MIT",
+    "download": "模型及人源表",
+    "api": "未确认",
+    "note": "在本机执行 ONLY_PHYSCHEM 序列模型，提供全长分数和缩放后的局部曲线。未使用结构输入。",
+    "links": [
+      [
+        "作者仓库",
+        "https://github.com/tartaglialabIIT/catGRANULE2.0"
+      ],
+      [
+        "模型目录",
+        "https://github.com/tartaglialabIIT/catGRANULE2.0/tree/main/src"
+      ],
+      [
+        "方法论文",
+        "https://doi.org/10.1186/s13059-025-03497-7"
+      ]
+    ]
+  },
+  {
+    "name": "PSAP",
+    "area": "相分离预测",
+    "mode": "参考",
+    "permission": "代码 MIT",
+    "download": "代码及模型",
+    "api": "未确认",
+    "note": "插件作者将默认分类器一次用于 20,372 条人类参考序列。仅提供该次运算的分数及同分平均名次，避免批次变化。",
+    "links": [
+      [
+        "默认模型",
+        "https://github.com/vanheeringen-lab/psap"
+      ],
+      [
+        "许可解释",
+        "https://opensource.org/license/mit"
+      ]
+    ]
+  },
+  {
+    "name": "ParSe 2.0",
+    "area": "相分离预测",
+    "mode": "索引",
+    "permission": "GPL v3",
+    "download": "源码及结果",
+    "api": "未确认",
+    "note": "Fortran 源码，网页批量结果可导 CSV。评估编译与分发义务，区段偏重无序相关机制。",
+    "links": [
+      [
+        "作者仓库",
+        "https://github.com/stevewhitten/ParSe_v2"
+      ],
+      [
+        "结果导出",
+        "https://stevewhitten.github.io/Parse_v2_FASTA/"
+      ],
+      [
+        "原始论文",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10464302/"
+      ]
+    ]
+  },
+  {
+    "name": "PSPire",
+    "area": "相分离预测",
+    "mode": "索引",
+    "permission": "GPL v3",
+    "download": "代码及多物种表",
+    "api": "未确认",
+    "note": "结构输入和依赖较重。预计算人源表含磷酸化特征，鼠等不含，外部表重发另核。",
+    "links": [
+      [
+        "原仓库",
+        "https://github.com/houshuang2018/PSPire"
+      ],
+      [
+        "预计算表",
+        "https://github.com/TongjiZhanglab/PSPire#pre-calculated-scores"
+      ],
+      [
+        "论文",
+        "https://www.nature.com/articles/s41467-024-46445-y"
+      ]
+    ]
+  },
+  {
+    "name": "DeePhase",
+    "area": "相分离预测",
+    "mode": "索引",
+    "permission": "学术及非商业",
+    "download": "预测代码",
+    "api": "未确认",
+    "note": "同型 LLPS。仓库同时标注学术专用和 CC BY-NC 4.0。公开服务或商业集成先取得许可。",
+    "links": [
+      [
+        "项目条款",
+        "https://github.com/kadiliissaar/DeePhase"
+      ],
+      [
+        "原站",
+        "https://deephase.ch.cam.ac.uk/"
+      ]
+    ]
+  },
+  {
+    "name": "FuzDrop",
+    "area": "相分离预测",
+    "mode": "索引",
+    "permission": "重发待核",
+    "download": "单次结果及附表",
+    "api": "未确认",
+    "note": "网页单条至少 45 aa，可导 TSV。八个物种有历史附表，不保证覆盖新序列或局部曲线。",
+    "links": [
+      [
+        "官网",
+        "https://fuzdrop.bio.unipd.it/predictor"
+      ],
+      [
+        "导出说明",
+        "https://academic.oup.com/nar/article/50/W1/W337/6591523"
+      ],
+      [
+        "论文附表",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777240/"
+      ]
+    ]
+  },
+  {
+    "name": "PSPredictor",
+    "area": "相分离预测",
+    "mode": "索引",
+    "permission": "重发待核",
+    "download": "研究数据",
+    "api": "未确认",
+    "note": "论文描述网页服务。公开仓库的数据和空许可文件不能证明有可分发的完整推理包。",
+    "links": [
+      [
+        "原始论文",
+        "https://pubmed.ncbi.nlm.nih.gov/35168563/"
+      ],
+      [
+        "研究仓库",
+        "https://github.com/pkumdl/PSPredictor"
+      ],
+      [
+        "许可文件",
+        "https://github.com/pkumdl/PSPredictor/blob/master/LICENSE"
+      ]
+    ]
+  },
+  {
+    "name": "AlphaFold 2",
+    "area": "结构预测",
+    "mode": "索引",
+    "permission": "代码与参数分开",
+    "download": "代码及参数",
+    "api": "未确认",
+    "note": "代码 Apache 2.0，参数 CC BY 4.0，配套数据库另核。插件可读取 AlphaFold DB 已存的置信度。",
+    "links": [
+      [
+        "代码与参数",
+        "https://github.com/google-deepmind/alphafold"
+      ],
+      [
+        "数据库",
+        "https://alphafold.ebi.ac.uk/download"
+      ]
+    ]
+  },
+  {
+    "name": "MLOsMetaDB v2",
+    "area": "凝聚体",
+    "mode": "在线",
+    "permission": "重发待核",
+    "download": "整库及词表",
+    "api": "已读 JSON",
+    "note": "按公开编号查看上游角色和 PMID，或按凝聚体、物种和角色翻页检索。不内置网站整库。",
+    "links": [
+      [
+        "目录 API 示例",
+        "https://mlos.leloir.org.ar/api/mlos"
+      ],
+      [
+        "数据下载",
+        "https://mlos.leloir.org.ar/data"
+      ],
+      [
+        "来源范围",
+        "https://mlos.leloir.org.ar/about"
+      ],
+      [
+        "网站首页",
+        "https://mlos.leloir.org.ar/"
+      ]
+    ]
+  },
+  {
+    "name": "PhaSePro",
+    "area": "相分离证据",
+    "mode": "在线",
+    "permission": "重发待核",
+    "download": "整库",
+    "api": "已读 JSON",
+    "note": "按主编号查看来源区段、体内或体外记录与文献。单列原站坐标。",
+    "links": [
+      [
+        "整库与接口",
+        "https://phasepro.elte.hu/download"
+      ],
+      [
+        "使用说明",
+        "https://phasepro.elte.hu/help"
+      ]
+    ]
+  },
+  {
+    "name": "LLPS Datasets",
+    "area": "相分离证据",
+    "mode": "参考",
+    "permission": "数据集 MIT",
+    "download": "版本数据集",
+    "api": "未确认",
+    "note": "PPMC-lab 整理集的 2,876 条角色与对照记录，674 条能按编号关联人鼠参考序列。来源标签可过滤，不能替代具体实验。",
+    "links": [
+      [
+        "作者说明",
+        "https://github.com/PPMC-lab/llps-datasets"
+      ],
+      [
+        "版本存档",
+        "https://doi.org/10.5281/zenodo.15118996"
+      ],
+      [
+        "原始论文",
+        "https://pubmed.ncbi.nlm.nih.gov/40629388/"
+      ]
+    ]
+  },
+  {
+    "name": "CD-CODE",
+    "area": "凝聚体",
+    "mode": "索引",
+    "permission": "非商业及相同共享",
+    "download": "版本归档",
+    "api": "需申请令牌",
+    "note": "网站 CC BY-NC 4.0。Edmond V1 归档为 CC BY-NC-SA 4.0。下载免注册，API 需邮件申请。",
+    "links": [
+      [
+        "站点条款",
+        "https://cd-code.org/help"
+      ],
+      [
+        "发布清单",
+        "https://cd-code.org/release"
+      ],
+      [
+        "归档条款",
+        "https://doi.org/10.17617/3.WDM3PG"
+      ]
+    ]
+  },
+  {
+    "name": "PhaSepDB 3.0",
+    "area": "相分离证据",
+    "mode": "索引",
+    "permission": "重发待核",
+    "download": "表格及历史版",
+    "api": "未确认",
+    "note": "3.0 蛋白和条目页有导出按钮，范围待测。1.0、2.1 有 ZIP。保留 PS-self、PS-other 原标签。",
+    "links": [
+      [
+        "当前导出",
+        "https://db.phasep.pro/browse"
+      ],
+      [
+        "历史版本",
+        "https://db.phasep.pro/about"
+      ],
+      [
+        "分类规则",
+        "https://academic.oup.com/nar/article/54/D1/D445/8277916"
+      ]
+    ]
+  },
+  {
+    "name": "LLPSDB v2",
+    "area": "相分离证据",
+    "mode": "索引",
+    "permission": "重发待核",
+    "download": "分类数据包",
+    "api": "未确认",
+    "note": "XLS 和 PNG 压缩包，结果可导 CSV。保留各体系的观察及未观察记录。相图使用另核。",
+    "links": [
+      [
+        "分类下载",
+        "https://bio-comp.org.cn/llpsdbv2/download.php"
+      ],
+      [
+        "检索帮助",
+        "https://bio-comp.org.cn/llpsdbv2/help.html"
+      ]
+    ]
+  },
+  {
+    "name": "DrLLPS",
+    "area": "相分离证据",
+    "mode": "索引",
+    "permission": "重发待核",
+    "download": "表及物种包",
+    "api": "未确认",
+    "note": "下载页标记 2019 年，已知蛋白 TXT 和分物种包。区分同源推断。HTTP 链接不做自动更新。",
+    "links": [
+      [
+        "原始论文",
+        "https://pubmed.ncbi.nlm.nih.gov/31691822/"
+      ]
+    ]
+  },
+  {
+    "name": "RNAgranuleDB",
+    "area": "凝聚体",
+    "mode": "索引",
+    "permission": "重发待核",
+    "download": "检索结果",
+    "api": "未确认",
+    "note": "检索结果或 Tier 1 可导 CSV。未确认整库包，保留证据等级、原始物种及映射物种。",
+    "links": [
+      [
+        "导出说明",
+        "https://rnagranuledb.lunenfeld.ca/RNA/help.php"
+      ],
+      [
+        "版本说明",
+        "https://rnagranuledb.lunenfeld.ca/RNA/about.php"
+      ]
+    ]
+  },
+  {
+    "name": "RPS 2.0",
+    "area": "RNA 关联",
+    "mode": "索引",
+    "permission": "重发待核",
+    "download": "分类数据包",
+    "api": "未确认",
+    "note": "五类 ZIP。将人工整理、高通量富集、扰动、预测与过程记录分开，避免推断为直接作用。",
+    "links": [
+      [
+        "下载页",
+        "https://rps.renlab.cn/#/Download"
+      ],
+      [
+        "帮助页",
+        "https://rps.renlab.cn/#/Help"
+      ],
+      [
+        "原始论文",
+        "https://doi.org/10.1093/nar/gkae951"
+      ]
+    ]
+  },
+  {
+    "name": "UniProtKB",
+    "area": "身份与序列",
+    "mode": "内置与在线",
+    "permission": "CC BY 4.0",
+    "download": "整库及子集",
+    "api": "已读 JSON",
+    "note": "内置人和小鼠审阅主条目、标准序列及部分位置注释。其他主编号可按需从 UniProtKB 在线读取。",
+    "links": [
+      [
+        "API 与许可",
+        "https://www.uniprot.org/api-documentation/"
+      ],
+      [
+        "下载说明",
+        "https://www.uniprot.org/help/downloads"
+      ]
+    ]
+  },
+  {
+    "name": "DisProt",
+    "area": "无序证据",
+    "mode": "在线",
+    "permission": "CC BY 4.0",
+    "download": "版本整库",
+    "api": "已读 JSON",
+    "note": "用本地记录中的 DisProt 编号查询区段和方法。完整序列及物种匹配后可按原位置叠图。",
+    "links": [
+      [
+        "接口及下载",
+        "https://disprot.org/help"
+      ],
+      [
+        "许可说明",
+        "https://disprot.org/about"
+      ],
+      [
+        "相分离词条",
+        "https://disprot.org/idpo/IDPO%3A0000025"
+      ]
+    ]
+  },
+  {
+    "name": "MobiDB 7",
+    "area": "无序证据",
+    "mode": "在线",
+    "permission": "目录标 CC BY",
+    "download": "版本分集",
+    "api": "已读 JSON",
+    "note": "按主编号读取无序、相分离、低复杂度等注释，保留方法标签。来源未提供完整序列，单列其原坐标。",
+    "links": [
+      [
+        "API 目录",
+        "https://mobidb.org/api/"
+      ],
+      [
+        "数据清单",
+        "https://mobidb.org/api/v1/datasets"
+      ],
+      [
+        "服务目录",
+        "https://www.elixir-italy.org/services/mobidb/"
+      ]
+    ]
+  },
+  {
+    "name": "GO 与 QuickGO",
+    "area": "凝聚体",
+    "mode": "参考",
+    "permission": "CC BY 4.0",
+    "download": "本体及物种包",
+    "api": "已读 JSON",
+    "note": "内置 GO 2026-08-05 的人鼠 UniProt GAF 精确术语子集。术语链接指向 QuickGO，支持否定关系与证据码核对。",
+    "links": [
+      [
+        "接口文档",
+        "https://www.ebi.ac.uk/QuickGO/api/"
+      ],
+      [
+        "注释下载",
+        "https://geneontology.org/docs/download-go-annotations/"
+      ],
+      [
+        "许可说明",
+        "https://geneontology.org/docs/go-citation-policy/"
+      ]
+    ]
+  },
+  {
+    "name": "HPA",
+    "area": "细胞定位",
+    "mode": "索引",
+    "permission": "自有 CC BY",
+    "download": "整表及子集",
+    "api": "已读 JSON",
+    "note": "官方自有内容 CC BY 4.0，第三方受原条款限制。",
+    "links": [
+      [
+        "数据接口",
+        "https://www.proteinatlas.org/about/help/dataaccess"
+      ],
+      [
+        "下载页",
+        "https://www.proteinatlas.org/about/download"
+      ],
+      [
+        "许可与引用",
+        "https://www.proteinatlas.org/about/licence"
+      ]
+    ]
+  },
+  {
+    "name": "AlphaFold DB",
+    "area": "结构证据",
+    "mode": "在线",
+    "permission": "分数据集",
+    "download": "结构及物种包",
+    "api": "已读 JSON",
+    "note": "核对编号、物种、完整序列及残基顺序后读取 pLDDT。置信度与无序预测含义不同。",
+    "links": [
+      [
+        "API 文档",
+        "https://alphafold.ebi.ac.uk/api-docs"
+      ],
+      [
+        "下载及许可",
+        "https://alphafold.ebi.ac.uk/download"
+      ],
+      [
+        "字段变更",
+        "https://www.ebi.ac.uk/pdbe/news/breaking-changes-afdb-predictions-api"
+      ]
+    ]
+  },
+  {
+    "name": "PDB",
+    "area": "结构证据",
+    "mode": "索引",
+    "permission": "归档 CC0",
+    "download": "归档文件",
+    "api": "已读 JSON",
+    "note": "RCSB API 可查结构元数据。wwPDB 归档文件为 CC0，网站图片和第三方注释须分开核对。",
+    "links": [
+      [
+        "接口",
+        "https://data.rcsb.org/"
+      ],
+      [
+        "归档条款",
+        "https://www.wwpdb.org/about/usage-policies"
+      ],
+      [
+        "其他内容",
+        "https://www.rcsb.org/pages/policies"
+      ]
+    ]
+  },
+  {
+    "name": "PED",
+    "area": "结构证据",
+    "mode": "索引",
+    "permission": "CC BY 4.0",
+    "download": "按构象集",
+    "api": "文档可查",
+    "note": "按构象集获取元数据与文件。区分实验约束和计算集合，尚未确认整库一键下载。",
+    "links": [
+      [
+        "接口文档",
+        "https://proteinensemble.org/api"
+      ],
+      [
+        "许可说明",
+        "https://proteinensemble.org/about"
+      ],
+      [
+        "原始论文",
+        "https://doi.org/10.1093/nar/gkag1048"
+      ]
+    ]
+  },
+  {
+    "name": "InterPro",
+    "area": "结构域",
+    "mode": "在线",
+    "permission": "指定数据 CC0",
+    "download": "注释与工具",
+    "api": "已读 JSON",
+    "note": "按主编号检索家族、结构域及区段，单列来源坐标。",
+    "links": [
+      [
+        "接口与下载",
+        "https://www.ebi.ac.uk/training/online/courses/interpro-quick-tour/getting-data-from-interpro/"
+      ],
+      [
+        "许可原文",
+        "https://interpro-documentation.readthedocs.io/en/latest/license.html"
+      ]
+    ]
+  },
+  {
+    "name": "ELM",
+    "area": "功能基序",
+    "mode": "索引",
+    "permission": "非商业",
+    "download": "人工整理集",
+    "api": "文档可查",
+    "note": "官网列出预测 API。整理数据依协议可作非商业下载和分发，商业用途需另核。",
+    "links": [
+      [
+        "接口及许可",
+        "https://elm.eu.org/"
+      ],
+      [
+        "原始论文",
+        "https://academic.oup.com/nar/article/42/D1/D259/1044828"
+      ]
+    ]
+  },
+  {
+    "name": "Europe PMC",
+    "area": "文献索引",
+    "mode": "在线",
+    "permission": "逐项判断",
+    "download": "开放子集",
+    "api": "已读 JSON",
+    "note": "用户选择后按 PMID 检索文献题录，一次至多 8 篇。",
+    "links": [
+      [
+        "API 介绍",
+        "https://www.ebi.ac.uk/training/online/courses/embl-ebi-programmatically/europe-pmc-programmatically/"
+      ],
+      [
+        "版权说明",
+        "https://europepmc.org/Copyright"
+      ],
+      [
+        "示例记录",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:32302571%20AND%20SRC:MED&format=json"
+      ]
+    ]
+  }
+]

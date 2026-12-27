@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "fusMs": 32.2,
+      "batch15Ms": 178
+    },
+    {
+      "fusMs": 33.9,
+      "batch15Ms": 172.6
+    },
+    {
+      "fusMs": 21.1,
+      "batch15Ms": 173.3
+    },
+    {
+      "fusMs": 22,
+      "batch15Ms": 190.1
+    },
+    {
+      "fusMs": 21.7,
+      "batch15Ms": 173.1
+    }
+  ],
+  "medians": {
+    "fus": 22,
+    "batch15": 173.3
+  },
+  "environment": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "isHost": false
+}

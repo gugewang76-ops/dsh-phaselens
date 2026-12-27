@@ -1,0 +1,178 @@
+[
+  [
+    "0010494",
+    "应激颗粒",
+    "cytoplasmic stress granule",
+    "胞质",
+    "stress_granule",
+    "SG · 胞质应激颗粒"
+  ],
+  [
+    "0000932",
+    "P 小体",
+    "P-body",
+    "胞质",
+    "p_body",
+    "加工小体 · Processing body"
+  ],
+  [
+    "0005730",
+    "核仁",
+    "nucleolus",
+    "细胞核",
+    "nucleolus",
+    ""
+  ],
+  [
+    "0016607",
+    "核斑",
+    "nuclear speck",
+    "细胞核",
+    "nuclear_speckle",
+    "核斑点 · speckles"
+  ],
+  [
+    "0042382",
+    "旁斑",
+    "paraspeckles",
+    "细胞核",
+    "paraspeckle",
+    "核旁斑 · 副斑"
+  ],
+  [
+    "0015030",
+    "Cajal 小体",
+    "Cajal body",
+    "细胞核",
+    "cajal_body",
+    "卡哈尔小体 · 卷曲体"
+  ],
+  [
+    "0016605",
+    "PML 核体",
+    "PML body",
+    "细胞核",
+    "pml_nuclear_body",
+    "早幼粒细胞白血病核体"
+  ],
+  [
+    "0071598",
+    "神经元核糖核蛋白颗粒",
+    "neuronal ribonucleoprotein granule",
+    "胞质",
+    "neuronal_granule",
+    "神经颗粒 · neuronal granule"
+  ],
+  [
+    "0033391",
+    "染色质样小体",
+    "chromatoid body",
+    "生殖系",
+    "chromatoid_body",
+    "染色样小体"
+  ],
+  [
+    "0035363",
+    "组蛋白基因座小体",
+    "histone locus body",
+    "细胞核",
+    "histone_locus_body",
+    "HLB"
+  ],
+  [
+    "0097165",
+    "核应激颗粒",
+    "nuclear stress granule",
+    "细胞核",
+    "nuclear_stress_body",
+    "nuclear stress body · nSB"
+  ],
+  [
+    "0097504",
+    "Gem 小体",
+    "Gemini of Cajal bodies",
+    "细胞核",
+    "gem",
+    "核双子体"
+  ],
+  [
+    "0001650",
+    "核仁纤维中心",
+    "fibrillar center",
+    "核仁亚区",
+    "",
+    "FC"
+  ],
+  [
+    "0001651",
+    "核仁致密纤维组分",
+    "dense fibrillar component",
+    "核仁亚区",
+    "",
+    "DFC"
+  ],
+  [
+    "0001652",
+    "核仁颗粒组分",
+    "granular component",
+    "核仁亚区",
+    "",
+    "GC"
+  ],
+  [
+    "0036464",
+    "胞质 RNP 颗粒",
+    "cytoplasmic ribonucleoprotein granule",
+    "宽泛术语",
+    "cytoplasmic_rnp_granule",
+    "胞质核糖核蛋白颗粒"
+  ],
+  [
+    "0140168",
+    "核内 RNP 颗粒",
+    "nuclear ribonucleoprotein granule",
+    "宽泛术语",
+    "",
+    "核内核糖核蛋白颗粒"
+  ],
+  [
+    "0035770",
+    "RNP 颗粒",
+    "ribonucleoprotein granule",
+    "宽泛术语",
+    "",
+    "核糖核蛋白颗粒"
+  ],
+  [
+    "0016604",
+    "核体",
+    "nuclear body",
+    "宽泛术语",
+    "",
+    "核内小体"
+  ],
+  [
+    "0060293",
+    "生殖质",
+    "germ plasm",
+    "生殖系",
+    "",
+    ""
+  ],
+  [
+    "0032019",
+    "Balbiani 小体",
+    "mitochondrial cloud",
+    "生殖系",
+    "",
+    "卵母细胞线粒体云"
+  ],
+  [
+    "0071254",
+    "胞质 U snRNP 小体",
+    "cytoplasmic U snRNP body",
+    "胞质",
+    "",
+    "U body"
+  ]
+]

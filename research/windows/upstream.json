@@ -1,0 +1,6 @@
+{
+  "win": "Windows 11 10.0.26300, i7-14700KF (28 logical) 31.84 GiB, CPU only",
+  "meta": "PyPI 3.1.1 (module reports 3.1.01), CPython 3.11.18, torch 2.16.0+cpu",
+  "cat": "tartaglialabIIT/catGRANULE2.0@11f69a43dc437da3d3bcb1c975cbb57a6c0cf2ec, CPython 3.10.22",
+  "psap": "vanheeringen-lab/psap@d44b5516e6f63565c5d9e6424ea587780496ffa7, CPython 3.9.25"
+}
