@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "凝聚镜 · 作者索引",
+    "en": "PhaseLens · Author index"
+  },
+  "description": {
+    "zh": "由 gugewang76-ops 发布的凝聚镜 DSH 插件。",
+    "en": "Public PhaseLens releases by gugewang76-ops."
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "zh": "工具与能力",
+          "en": "Tools"
+        }
+      }
+    },
+    "labels": {
+      "protein": {
+        "title": {
+          "zh": "蛋白质",
+          "en": "Proteins"
+        }
+      },
+      "research": {
+        "title": {
+          "zh": "生物信息学",
+          "en": "Bioinformatics"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-phaselens",
+      "title": {
+        "zh": "凝聚镜 · PhaseLens",
+        "en": "PhaseLens · 凝聚镜"
+      },
+      "description": {
+        "zh": "本地预测蛋白质固有无序区与相分离倾向，检索 LLPS 和无膜细胞器记录，对照逐残基图谱并导出表格。",
+        "en": "Predict protein disorder and phase separation propensity locally, query LLPS and membraneless organelle records, compare profiles and export tables."
+      },
+      "keywords": [
+        "dsh-plugin",
+        "deepseek-harness",
+        "bioinformatics",
+        "LLPS",
+        "IDR",
+        "proteins",
+        "metapredict",
+        "catGRANULE",
+        "相分离",
+        "无膜细胞器",
+        "蛋白质",
+        "固有无序区",
+        "凝聚镜",
+        "PSAP",
+        "phase-separation",
+        "condensates",
+        "PhaseLens",
+        "无序蛋白",
+        "生物信息学",
+        "无序区",
+        "液液相分离",
+        "凝聚体",
+        "相分离预测",
+        "无序预测",
+        "GO",
+        "MLOsMetaDB",
+        "UniProt",
+        "FASTA",
+        "disorder",
+        "MLO"
+      ],
+      "author": "gugewang76-ops",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMzAiIHkxPSIwIiB4Mj0iMjEwIiB5Mj0iMjQ4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzUzYzZmZiIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjMjM3ZmZjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTE0N2JkIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjU1IiB5MT0iOTIiIHgyPSIxNzciIHkyPSIyMTAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZTRmZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIGZpbGw9InVybCgjYikiIHJ4PSI2MiIvPgo8cGF0aCBkPSJNMTE1IDM4QzEwOCA2NSA0NiA5NiA0NiAxNDljMCAzOCAzMSA2OCA3MiA2OHM3NC0zMSA3NC02OWMwLTE3LTYtMzEtMTctNDUiIHN0cm9rZT0idXJsKCNhKSIgc3Ryb2tlLXdpZHRoPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik02NyAxNDZxMTQtMjcgMjggMHQyOCAwIDI4IDAgMTktMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxjaXJjbGUgY3g9IjE0NiIgY3k9Ijg2IiByPSIxOCIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGN4PSIxOTciIGN5PSI1OSIgcj0iMjQiIGZpbGw9IiNhM2Y0ZmYiLz48Y2lyY2xlIGN4PSIxMDMiIGN5PSIxMDIiIHI9IjgiIGZpbGw9IiNjMGZhZmYiLz4KPC9zdmc+Cg==",
+      "homepage": "https://github.com/gugewang76-ops/dsh-phaselens#readme",
+      "repository": {
+        "url": "https://github.com/gugewang76-ops/dsh-phaselens"
+      },
+      "metadata": {
+        "category": "tools",
+        "labels": [
+          "protein",
+          "research"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798388522,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/gugewang76-ops/dsh-phaselens",
+            "commit": "7a645163401ef5e47225e235c7dc61a6643174aa"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3 <0.4.0"
+          }
+        }
+      ]
+    }
+  ]
+}
