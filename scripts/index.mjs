@@ -10,7 +10,8 @@ const commit=process.argv[2],publishTimestamp=Number(process.argv[3])
 assert(/^[0-9a-f]{40}$/.test(commit),'A full release commit is required')
 assert(Number.isSafeInteger(publishTimestamp)&&publishTimestamp>0&&publishTimestamp<=Date.now()/1000,'Provide publication time in Unix seconds')
 assert(pkg.dsh?.bundle&&!pkg.private&&pkg.name==='dsh-phaselens'&&pkg.author==='gugewang76-ops')
-const icon='data:image/svg+xml;base64,'+(await readFile('assets/icon.svg')).toString('base64')
+// DSH Market accepts only HTTPS raster icons. Pin to the same immutable release as the plugin.
+const icon='https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/'+commit+'/assets/icon.png'
 const title={zh:'凝聚镜 · PhaseLens',en:'PhaseLens · 凝聚镜'}
 const data={
  format:1,title:{zh:'凝聚镜 · 作者索引',en:'PhaseLens · Author index'},
