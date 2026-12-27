@@ -1,3 +1,4 @@
+import {windowsComparison} from './core/review.js'
 import {getCatalog,getEngine,getRecord} from './storage.js'
 import {getMembers,search,compareSets,accession,ROLE,sourceNote,experimental} from './core/library.js'
 import {roleEvidence,originNames} from './core/roles.js'
@@ -47,7 +48,8 @@ define('analyze','按已确认的 accession 本地计算无序区与相分离倾
   if(error)throw Error(error)
   if(r.n>10000)throw Error('超长蛋白请在凝聚镜侧栏运行后台分析。')
   const d=analyse(await getEngine(),r.seq,{compare:false})
-  return {...descRow(r),coordinates:'1-based inclusive',metapredictV3:{mean:cap(d.summary.mean),fractionAtLeast05:cap(d.summary.fraction),
+  const review=windowsComparison(r,d)
+  return {...descRow(r),...(review.length?{windowsComparison:review}:{}),coordinates:'1-based inclusive',metapredictV3:{mean:cap(d.summary.mean),fractionAtLeast05:cap(d.summary.fraction),
       segmentCoverage:cap(d.summary.idr),segments:d.v3.spans.slice(0,80).map(([x,y])=>[x+1,y]),total:d.v3.spans.length},
     catGRANULE2:{branch:'sequence-only',score:d.cat.score},referenceDistribution:contextFor(r,d),psap:r.psap?{score:r.psap[0],rank:r.psap[1],population:20372,scope:'UniProtKB 2026_04 人类固定参考集，同分取平均名次，可能含训练样本'}:null,
     properties:{NCPR:cap(d.full.ncpr),FCR:cap(d.full.fcr),aromatic:cap(d.full.aromatic),meanHydropathy:cap(d.full.hydro)},

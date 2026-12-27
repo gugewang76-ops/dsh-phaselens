@@ -1,0 +1,64 @@
+{
+  "prefix": "linux-0.3.0-rc.5-parity",
+  "target": "parity",
+  "logs": [
+    [
+      "PASS",
+      "linux-0.3.0-rc.5-parity",
+      "initial",
+      "1320x966",
+      "startup ms",
+      16538,
+      "to graph after DOM/open",
+      934,
+      "two frames",
+      16,
+      "worker events",
+      1
+    ],
+    [
+      "Browser worker comparison",
+      100,
+      "items, elapsed ms",
+      4228
+    ],
+    [
+      "Browser worker comparison",
+      100,
+      "items, elapsed ms",
+      3685
+    ],
+    [
+      "Browser worker comparison",
+      94,
+      "items, elapsed ms",
+      6308
+    ],
+    [
+      "PASS browser parity, complete export",
+      "{\"aa\":196896,\"n\":294,\"scores\":{\"v3\":{\"max\":0.00010000000000010001,\"diff\":162,\"at\":\"Q9UH90@551\"},\"v2\":{\"max\":0.00010000000000010001,\"diff\":159,\"at\":\"P56817@25\"},\"cat\":{\"max\":5.485611964672898e-13,\"diff\":0,\"at\":\"Q8WZ42@757\"}},\"errors\":[]}",
+      "wall ms",
+      18971
+    ],
+    [
+      "PASS finished",
+      "linux-0.3.0-rc.5-parity",
+      "errors",
+      0,
+      "warnings",
+      1,
+      "transport calls",
+      7,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 4,
+  "external": [],
+  "requests": 7,
+  "warnings": [
+    "[connection] generation is still not ready after 3000ms"
+  ],
+  "failures": [],
+  "ok": true
+}

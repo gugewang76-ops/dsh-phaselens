@@ -1,0 +1,48 @@
+{
+  "prefix": "win32-011-coexist-reverse",
+  "target": "coexist",
+  "logs": [
+    [
+      "PASS",
+      "win32-011-coexist-reverse",
+      "initial",
+      "1320x966",
+      "startup ms",
+      9898,
+      "to graph after DOM/open",
+      256,
+      "two frames",
+      90,
+      "worker events",
+      1
+    ],
+    [
+      "PASS switch to companion and back, FUS, 0.930, dark theme, no horizontal overflow",
+      1600,
+      966
+    ],
+    [
+      "PASS switch to companion and back, FUS, 0.930, dark theme, no horizontal overflow",
+      1160,
+      784
+    ],
+    [
+      "PASS finished",
+      "win32-011-coexist-reverse",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      8,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 1,
+  "external": [],
+  "requests": 8,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

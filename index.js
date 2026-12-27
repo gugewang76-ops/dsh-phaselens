@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {definitions,localRoute,onlineRoute} from './lib/server.js?phaselens=0.1.0'
+import {definitions,localRoute,onlineRoute} from './lib/server.js?phaselens=0.1.1'
 export const name='phaselens'
 export const inject=['tools','skills']
 export function apply(ctx){

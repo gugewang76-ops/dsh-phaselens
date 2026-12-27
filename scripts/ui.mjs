@@ -6,7 +6,7 @@ import {resolve,join} from 'node:path'
 const run=process.env.RUN_DIR,isHost=!!run
 const dest=resolve(process.env.W||'build')
 const target=process.argv[2]||'full'
-if(!['full','visual','fallback','mobile','smoke','stress','host','remote','review','benchmark','quick','failure','parity'].includes(target))throw Error('Invalid UI suite')
+if(!['coexist','upgrade','census','resources','market','full','visual','fallback','mobile','smoke','stress','host','remote','review','benchmark','quick','failure','parity'].includes(target))throw Error('Invalid UI suite')
 const prefix=process.env.PL_LABEL||(isHost?'host':'file')+'-'+target
 const origin=isHost?(await readFile(join(run,'dsh.log'),'utf8')).match(/http:\/\/127\.0\.0\.1:\d+\/\?token=[a-zA-Z0-9._~%+-]+/)[0]:pathToFileURL(resolve('build/PhaseLens.html')).href
 const sanitize=v=>String(v).replace(/token=[^\s&#]+/gi,'token=[redacted]').replace(/file:\/\/\/[^:\s]+/gi,'local')
@@ -84,16 +84,28 @@ async function onboard(){
  await page.getByText(/^(开始使用|Get started)$/).first().waitFor({timeout:8500}).catch(()=>{})
  await page.keyboard.press('Escape')
  const ready=page.getByText(/^(默认工作区|Default workspace)$/).first()
- if(!await ready.isVisible()){
+ if(process.env.PL_NO_GIT==='1'){
+   assert.equal(target,'smoke')
+   record('Isolated Windows host without Git on PATH, opening the installed sidebar without setting up a workspace')
+ }else if(!await ready.isVisible()){
    await btn(/^(添加工作区|Add workspace)$/,page).click()
    const open=btn(/^(打开|Open)$/,page)
    await open.or(ready).first().waitFor()
    if(await next.isVisible())await next.click()
    if(await open.isVisible())await open.click({timeout:25000})
  }
+ if(target==='market')await (await import('./qa/discovery.mjs')).discover(env)
+ if(target==='resources'){
+   env.probe=await (await import('./qa/resources.mjs')).createProbe()
+   await env.probe.begin()
+   await page.waitForTimeout(1600)
+   await env.probe.end('baseline')
+   await env.probe.begin()
+ }
  await page.getByText(/^(凝聚镜|PhaseLens · 凝聚镜)$/).first().click()
 }
 try{
+ if(target==='census')await page.addInitScript((await import('./qa/census.mjs')).observe)
  if(target==='parity')await page.addInitScript((await import('./qa/parity.mjs')).observe)
  if(target==='fallback')await page.addInitScript(()=>{
    window.Worker=class Denied{constructor(){throw new DOMException('Worker unavailable')}}
@@ -123,8 +135,22 @@ try{
  if(['full','visual','mobile','smoke','fallback','host','quick'].includes(target))await exercise('explore')
  if(['full','host'].includes(target)){await exercise('detail');await exercise('batch')}
  if(['mobile','full'].includes(target))await exercise('responsive')
- if(['stress','benchmark','failure','parity'].includes(target))await exercise(target)
+ if(['coexist','census','stress','benchmark','failure','parity'].includes(target))await exercise(target)
  if(['host','remote','review'].includes(target))await exercise('connected')
+ if(target==='upgrade'){
+    await nav('数据与方法')
+    await seen('PhaseLens 0.1.1')
+    await picture('version')
+    await nav('蛋白分析')
+    await search('P50481','Lhx3')
+    assert.equal(await el('.pl-metric.blue strong').innerText(),'50.8%')
+    await search('Q13277','STX3')
+    await el('.pl-review summary').click()
+    await seen('1–20',el('.pl-review'))
+    record('PASS update from 0.1.0 to 0.1.1, Lhx3, STX3')
+ }
+ if(target==='market')await exercise('discovery')
+ if(target==='resources')await exercise('resources')
  if(target==='host'||target==='review')await exercise('discuss')
  if(failures.length)throw Error('Unexpected exceptions '+failures.length)
  if(!isHost)assert.equal(external.length,0)
@@ -135,6 +161,7 @@ try{
  await picture('failure').catch(()=>{})
  process.exitCode=1
 }finally{
+ env.probe?.close()
  const report={prefix,target,logs,workerEvents:workers.length,external:[...new Set(external)],requests:calls.length,warnings:warnings.slice(0,15),failures,ok:!process.exitCode}
  await writeFile(join(dest,'reports',prefix+'.json'),JSON.stringify(report,null,2)+'\n')
  await browser.close()

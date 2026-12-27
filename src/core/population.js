@@ -1,3 +1,4 @@
+import {fractionTicks} from './fractions.js'
 import reference from '../../data/reference.json' with {type:'json'}
 export const referenceFor=tax=>Object.hasOwn(reference,tax)?reference[tax]:null
 const sum=counts=>counts.reduce((a,b)=>a+b,0)
@@ -6,7 +7,7 @@ export function distribution(tax,metric,value){
   if(!info||!['cat','idr'].includes(metric)||!Number.isFinite(value)||value<0||value>1)return null
   const {counts,quartiles}=info[metric]
   const scale=counts.length-1
-  const x=Math.round(value*scale)
+  const x=fractionTicks(value,scale)
   const bin=i=>Math.min(19,Math.floor(i*20/scale))
   const bars=Array(20).fill(0)
   counts.forEach((n,i)=>{bars[bin(i)]+=n})

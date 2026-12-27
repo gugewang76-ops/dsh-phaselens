@@ -1,0 +1,98 @@
+[
+  {
+    "tag": "protein",
+    "v": []
+  },
+  {
+    "tag": "protein-320",
+    "v": []
+  },
+  {
+    "tag": "dark",
+    "v": []
+  },
+  {
+    "tag": "dialog",
+    "v": []
+  },
+  {
+    "tag": "dialog-320",
+    "v": []
+  },
+  {
+    "tag": "search",
+    "v": []
+  },
+  {
+    "tag": "search-320",
+    "v": []
+  },
+  {
+    "tag": "reference",
+    "v": []
+  },
+  {
+    "tag": "reference-320",
+    "v": []
+  },
+  {
+    "tag": "comparison",
+    "v": []
+  },
+  {
+    "tag": "comparison-dark",
+    "v": []
+  },
+  {
+    "tag": "comparison-narrow",
+    "v": []
+  },
+  {
+    "tag": "atlas",
+    "v": []
+  },
+  {
+    "tag": "atlas-320",
+    "v": []
+  },
+  {
+    "tag": "roles",
+    "v": []
+  },
+  {
+    "tag": "roles-320",
+    "v": []
+  },
+  {
+    "tag": "batch",
+    "v": []
+  },
+  {
+    "tag": "batch-320",
+    "v": []
+  },
+  {
+    "tag": "scatter-bounds",
+    "v": []
+  },
+  {
+    "tag": "scatter-bounds-320",
+    "v": []
+  },
+  {
+    "tag": "profiles",
+    "v": []
+  },
+  {
+    "tag": "profiles-320",
+    "v": []
+  },
+  {
+    "tag": "methods",
+    "v": []
+  },
+  {
+    "tag": "methods-320",
+    "v": []
+  }
+]

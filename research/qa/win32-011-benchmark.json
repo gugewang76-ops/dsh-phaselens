@@ -1,0 +1,42 @@
+{
+  "prefix": "win32-011-benchmark",
+  "target": "benchmark",
+  "logs": [
+    [
+      "PASS",
+      "win32-011-benchmark",
+      "initial",
+      "1320x966",
+      "startup ms",
+      10286,
+      "to graph after DOM/open",
+      257,
+      "two frames",
+      84,
+      "worker events",
+      1
+    ],
+    [
+      "PASS timings · cached assets, click to requestAnimationFrame for FUS and 15/16 new records",
+      "{\"cases\":[{\"fusMs\":37,\"batch15Ms\":274.4},{\"fusMs\":28.2,\"batch15Ms\":237.3},{\"fusMs\":28.7,\"batch15Ms\":218.9},{\"fusMs\":34,\"batch15Ms\":218.4},{\"fusMs\":30.3,\"batch15Ms\":218.6}],\"medians\":{\"fus\":30.3,\"batch15\":218.9},\"environment\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0\",\"isHost\":true}"
+    ],
+    [
+      "PASS finished",
+      "win32-011-benchmark",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      66,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 16,
+  "external": [],
+  "requests": 66,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

@@ -1,0 +1,96 @@
+{
+  "version": "0.1.1",
+  "surface": "Node",
+  "blocks": 295,
+  "batches": 314,
+  "rows": 37608,
+  "residues": 21223316,
+  "csvRows": 0,
+  "activeMs": 953799,
+  "taxa": {
+    "9606": {
+      "proteins": 20372,
+      "aa": 11409645,
+      "v3": {
+        "residues": 11409645,
+        "different": 7684,
+        "max": 0.00010000000000010001,
+        "at": "A0JP26@55",
+        "overLimit": 0
+      },
+      "v2": {
+        "residues": 11409645,
+        "different": 5922,
+        "max": 0.00010000000000010001,
+        "at": "A6NKB5@581",
+        "overLimit": 0
+      },
+      "local": {
+        "residues": 11409645,
+        "different": 0,
+        "max": 6.761258219967203e-14,
+        "at": "Q8WZ42@400",
+        "overLimit": 0
+      },
+      "globalDifferent": 0,
+      "v3BoundaryDifferences": 1,
+      "v2BoundaryDifferences": 0
+    },
+    "10090": {
+      "proteins": 17236,
+      "aa": 9813671,
+      "v3": {
+        "residues": 9813671,
+        "different": 6659,
+        "max": 0.00010000000000010001,
+        "at": "A0A140LI88@1319",
+        "overLimit": 0
+      },
+      "v2": {
+        "residues": 9813671,
+        "different": 4941,
+        "max": 0.00010000000000010001,
+        "at": "A2A863@1400",
+        "overLimit": 0
+      },
+      "local": {
+        "residues": 9813671,
+        "different": 0,
+        "max": 7.09432512735475e-14,
+        "at": "A2ASS6@387",
+        "overLimit": 0
+      },
+      "globalDifferent": 0,
+      "v3BoundaryDifferences": 0,
+      "v2BoundaryDifferences": 0
+    }
+  },
+  "boundaries": [
+    {
+      "id": "Q13277",
+      "tax": 9606,
+      "key": "v3",
+      "n": 289,
+      "changed": 2,
+      "original": [
+        [
+          0,
+          20
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          19
+        ]
+      ],
+      "matchesUsingOriginalScores": true
+    }
+  ],
+  "globals": [],
+  "localRequests": 0,
+  "external": 0,
+  "fingerprint": "e1b74246eaee726df55e30d2504d88ae948ce8f8fa9385f5a7c9a3872386f53e",
+  "remaining": 0,
+  "wallTime": 956295
+}

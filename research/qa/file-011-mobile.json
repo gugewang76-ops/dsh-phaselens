@@ -1,0 +1,65 @@
+{
+  "prefix": "file-011-mobile",
+  "target": "mobile",
+  "logs": [
+    [
+      "PASS",
+      "file-011-mobile",
+      "initial",
+      "390x844",
+      "startup ms",
+      536,
+      "to graph after DOM/open",
+      218,
+      "two frames",
+      110,
+      "worker events",
+      1
+    ],
+    [
+      "PASS Lhx3 203/400 at the 50.75% midpoint, mouse reference count 3824"
+    ],
+    [
+      "PASS Q13277 numerical comparison and one-residue selection"
+    ],
+    [
+      "PASS reference sets, selection, zoom, tracks and UniProt lookup"
+    ],
+    [
+      "PASS atlas, comparison and role filters · intersection",
+      23
+    ],
+    [
+      "PASS scatter area selection, exact inclusive bounds, subset CSV and profiles"
+    ],
+    [
+      "PASS batch 16, scatter, CSV, all 33 resources and example input"
+    ],
+    [
+      "layout deviations",
+      0,
+      "[]"
+    ],
+    [
+      "PASS responsive layouts at 14 protein widths, 9 per other page, five dialogs"
+    ],
+    [
+      "PASS finished",
+      "file-011-mobile",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      0,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 3,
+  "external": [],
+  "requests": 0,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

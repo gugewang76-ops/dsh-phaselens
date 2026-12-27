@@ -1,0 +1,42 @@
+{
+  "prefix": "win32-011-memory-3",
+  "target": "resources",
+  "logs": [
+    [
+      "PASS",
+      "win32-011-memory-3",
+      "initial",
+      "1320x966",
+      "startup ms",
+      11642,
+      "to graph after DOM/open",
+      234,
+      "two frames",
+      78,
+      "worker events",
+      1
+    ],
+    [
+      "PASS repeat memory sample windows",
+      16
+    ],
+    [
+      "PASS finished",
+      "win32-011-memory-3",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      19,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 12,
+  "external": [],
+  "requests": 19,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

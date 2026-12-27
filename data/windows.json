@@ -1,0 +1,22 @@
+{
+  "uniprot": "2026_04",
+  "source": "metapredict 3.1.1 / Windows CPU",
+  "coordinates": "1-based inclusive",
+  "counts": {
+    "v3": 1,
+    "v2": 0
+  },
+  "entries": {
+    "Q13277": {
+      "tax": 9606,
+      "n": 289,
+      "sv": 3,
+      "v3": [
+        [
+          1,
+          20
+        ]
+      ]
+    }
+  }
+}

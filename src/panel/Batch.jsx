@@ -1,3 +1,4 @@
+import {reviewCell} from '../core/review.js'
 import React,{useRef,useState,useMemo} from 'react'
 import {ArrowUpDown,ArrowRight,ChartNoAxesCombined,ChartScatter,ClipboardPaste,Download,Trash2,Plus,Play,Square,X,TableProperties,FlaskConical,ArrowDown,ArrowUp,Check,Scan} from 'lucide-react'
 import {X as xPos,Y as yPos,BoundsDialog,useBrush,Rectangle,insideRange,rangeName} from './Brush.jsx'
@@ -13,13 +14,13 @@ const asNumber=(item,field)=>{
   return item.result?.summary[field]??item.result?.full[field]
 }
 function exportList(items){
-  const header=['Input','UniProt','Taxon','aa','State','IDR_domain_fraction_V3','Disorder_ge_0.5','Mean_disorder_V3','IDR_1based_inclusive','catGRANULE_2.0_seq','PSAP_human_20372','PSAP_rank','NCPR','FCR','aromatic_fraction','low_complexity_fraction','Role_set','Role_seq_match','Method','Reference_source']
+  const header=['Input','UniProt','Taxon','aa','State','IDR_domain_fraction_V3','Disorder_ge_0.5','Mean_disorder_V3','IDR_1based_inclusive','catGRANULE_2.0_seq','PSAP_human_20372','PSAP_rank','NCPR','FCR','aromatic_fraction','low_complexity_fraction','Role_set','Role_seq_match','Method','Reference_source','Known_Windows_IDR_differences_1based']
   const format=n=>n===undefined?'':Number(n.toFixed(7))
   const rows=items.map(({p,result:r,error})=>[p.gene,p.source==='input'?'':p.id,p.tax||'',p.n,error||(!r?'pending':'ok'),
     format(r?.summary.idr),format(r?.summary.fraction),format(r?.summary.mean),r?.v3.spans.map(([a,b])=>(a+1)+'-'+b).join('|'),
     r?.cat.score,p.psap?.[0],p.psap?.[1],format(r?.full.ncpr),format(r?.full.fcr),format(r?.full.aromatic),format(r?.summary.low),p.role||'',p.role?p.match===1?'exact':'mismatch':'',
-    'PhaseLens 0.1.0 / metapredict 3.1.1 V3 default / catGRANULE 11f69a4',
-    p.source==='input'?'User input':p.source==='catalog'?'UniProtKB 2026_04 CC BY 4.0 / PPMC-lab MIT 94728fa':'UniProtKB online CC BY 4.0'])
+    'PhaseLens 0.1.1 / metapredict 3.1.1 V3 default / catGRANULE 11f69a4',
+    p.source==='input'?'User input':p.source==='catalog'?'UniProtKB 2026_04 CC BY 4.0 / PPMC-lab MIT 94728fa':'UniProtKB online CC BY 4.0',reviewCell(p,r)])
   saveText('PhaseLens-batch.csv',csv([header,...rows]),'text/csv;charset=utf-8')
 }
 function Distribution({done,selected,choose,metric,change,range,apply,visible}){

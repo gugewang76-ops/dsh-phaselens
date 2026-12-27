@@ -1,0 +1,46 @@
+{
+  "prefix": "win32-011-census",
+  "target": "census",
+  "logs": [
+    [
+      "PASS",
+      "win32-011-census",
+      "initial",
+      "1320x966",
+      "startup ms",
+      9939,
+      "to graph after DOM/open",
+      335,
+      "two frames",
+      47,
+      "worker events",
+      1
+    ],
+    [
+      "Completed worker and CSV comparison for 295 blocks",
+      37608,
+      21223316,
+      37608,
+      1,
+      0
+    ],
+    [
+      "PASS finished",
+      "win32-011-census",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      7,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 315,
+  "external": [],
+  "requests": 7,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

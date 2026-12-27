@@ -1,0 +1,86 @@
+{
+  "prefix": "file-011-full",
+  "target": "full",
+  "logs": [
+    [
+      "PASS",
+      "file-011-full",
+      "initial",
+      "1360x966",
+      "startup ms",
+      545,
+      "to graph after DOM/open",
+      226,
+      "two frames",
+      142,
+      "worker events",
+      1
+    ],
+    [
+      "PASS Lhx3 203/400 at the 50.75% midpoint, mouse reference count 3824"
+    ],
+    [
+      "PASS Q13277 numerical comparison and one-residue selection"
+    ],
+    [
+      "PASS reference sets, selection, zoom, tracks and UniProt lookup"
+    ],
+    [
+      "PASS atlas, comparison and role filters · intersection",
+      23
+    ],
+    [
+      "PASS scatter area selection, exact inclusive bounds, subset CSV and profiles"
+    ],
+    [
+      "PASS batch 16, scatter, CSV, all 33 resources and example input"
+    ],
+    [
+      "PASS mouse/human, search misses, drag, keyboard, interval and default/custom rules"
+    ],
+    [
+      "PASS six file formats including exact residues, selected FASTA and graphic readback"
+    ],
+    [
+      "PASS import agreement and refusal, session state, sequence, properties, references, GO evidence"
+    ],
+    [
+      "PASS input format, DNA confirmation, custom sequence never sent, same scores, session clear"
+    ],
+    [
+      "PASS switching between 3 fully superimposed points without jitter"
+    ],
+    [
+      "PASS source-specific numerical comparison in CSV, same-name custom input isolated"
+    ],
+    [
+      "PASS mixed batch, duplicate handling, invalid rows, sorting, scatter selection and atlas transfer"
+    ],
+    [
+      "layout deviations",
+      0,
+      "[]"
+    ],
+    [
+      "PASS responsive layouts at 14 protein widths, 9 per other page, five dialogs"
+    ],
+    [
+      "PASS finished",
+      "file-011-full",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      0,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 6,
+  "external": [],
+  "requests": 0,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

@@ -1,3 +1,4 @@
+import {windowsComparison,positions} from '../core/review.js'
 import {ROLE,sourceNote,taxText,evidenceName} from '../core/library.js'
 import {contextFor} from '../core/population.js'
 import {spanLength} from '../core/sequences.js'
@@ -39,6 +40,13 @@ export function makeSummary({p,d,spec,spans,records,selection,live},catalog){
       '- catGRANULE 2.0 序列模型全长分数 '+fix(d.cat.score)+'。局部曲线经 21 残基平滑和全长分数缩放。',
       '- PSAP　'+(p.psap?fix(p.psap[0],6)+'，排名 '+p.psap[1]+' / 20372。固定人类集合 2026_04，同分取平均名次，可能含训练样本。':'未关联固定人类参考集。'),
       '- NCPR '+fix(d.full.ncpr)+'，FCR '+fix(d.full.fcr)+'，芳香残基比例 '+fix(d.full.aromatic)+'，平均疏水性 '+fix(d.full.hydro)+'。','')
+    for(const row of windowsComparison(p,d)){
+      lines.push('### Windows 原程序对照 · '+row.model,'',
+        '同一序列按 metapredict 3.1.1 默认规则划区，以下位置从 1 开始，包含两端。','',
+        '- 本次计算　'+positions(row.current),
+        '- Windows 原程序　'+positions(row.upstream),
+        '- 归属不同的位置　'+positions(row.difference)+'。微小数值差异在阈值附近可能改变边界。','')
+    }
     const pop=contextFor(p,d)
     if(pop)lines.push('在同物种 '+pop.cat.n+' 条符合条件的审阅蛋白中，'+pop.cat.atLeast+' 条的 catGRANULE 分数不低于当前值（'+fix(pop.cat.atLeast*100/pop.cat.n,2)+'%，含同分 '+pop.cat.equal+' 条）。默认无序区覆盖率按 0.1 个百分点取整，达到或超过当前默认值的有 '+pop.idr.atLeast+' 条。仅作分布参照。','')
   }else lines.push('本条目未计算模型分数。','')
@@ -54,7 +62,7 @@ export function makeSummary({p,d,spec,spans,records,selection,live},catalog){
   }
   if(records.length)lines.push('## 参考文献编号','','来源可能涉及不同蛋白功能。按 PMID 去重，非独立实验计数。','',...records.map(x=>'- [PMID '+x.id+'](https://pubmed.ncbi.nlm.nih.gov/'+x.id+'/) · '+x.from.join('、')),'')
   lines.push('## 方法与来源','','无序和相分离预测仅供研究。模型分数不表示细胞内发生概率。定位、客户角色与驱动证据需分别评估。','',
-    '计算版本　PhaseLens 0.1.0，metapredict 3.1.1，catGRANULE 2.0 11f69a4，PSAP d44b551。','',
+    '计算版本　PhaseLens 0.1.1，metapredict 3.1.1，catGRANULE 2.0 11f69a4，PSAP d44b551。','',
     sourceNote,'','[UniProt](https://www.uniprot.org/) · [GO 版本](https://doi.org/10.5281/zenodo.21844811) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [LLPS 整理集](https://doi.org/10.5281/zenodo.15118996)',
     '','[metapredict](https://github.com/idptools/metapredict) · [catGRANULE 2.0](https://doi.org/10.1186/s13059-025-03497-7) · [PSAP](https://github.com/vanheeringen-lab/psap)','','导出于 '+new Date().toISOString())
   return lines.join('\n')+'\n'

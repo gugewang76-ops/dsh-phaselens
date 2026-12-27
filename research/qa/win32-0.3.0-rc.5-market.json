@@ -1,0 +1,63 @@
+{
+  "prefix": "win32-0.3.0-rc.5-market",
+  "target": "market",
+  "logs": [
+    [
+      "PASS real discovery queries",
+      [
+        "凝聚镜",
+        "PhaseLens",
+        "LLPS",
+        "PSAP",
+        "metapredict",
+        "catGRANULE",
+        "无膜细胞器",
+        "IDR",
+        "相分离",
+        "蛋白质",
+        "固有无序区"
+      ]
+    ],
+    [
+      "PASS enabled from fixed Git revision",
+      "7a645163401ef5e47225e235c7dc61a6643174aa",
+      "install and enable ms",
+      10479
+    ],
+    [
+      "PASS",
+      "win32-0.3.0-rc.5-market",
+      "initial",
+      "1320x966",
+      "startup ms",
+      29480,
+      "to graph after DOM/open",
+      290,
+      "two frames",
+      49,
+      "worker events",
+      1
+    ],
+    [
+      "PASS market installation, FUS, reload and G3BP1"
+    ],
+    [
+      "PASS finished",
+      "win32-0.3.0-rc.5-market",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      15,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 2,
+  "external": [],
+  "requests": 15,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

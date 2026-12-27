@@ -1,0 +1,62 @@
+{
+  "prefix": "file-011-parity",
+  "target": "parity",
+  "logs": [
+    [
+      "PASS",
+      "file-011-parity",
+      "initial",
+      "1360x966",
+      "startup ms",
+      425,
+      "to graph after DOM/open",
+      217,
+      "two frames",
+      18,
+      "worker events",
+      1
+    ],
+    [
+      "Browser worker comparison",
+      100,
+      "items, elapsed ms",
+      1415
+    ],
+    [
+      "Browser worker comparison",
+      100,
+      "items, elapsed ms",
+      1403
+    ],
+    [
+      "Browser worker comparison",
+      94,
+      "items, elapsed ms",
+      1903
+    ],
+    [
+      "PASS browser parity, complete export",
+      "{\"aa\":196896,\"n\":294,\"scores\":{\"v3\":{\"max\":0.00010000000000010001,\"diff\":162,\"at\":\"Q9UH90@551\"},\"v2\":{\"max\":0.00010000000000010001,\"diff\":159,\"at\":\"P56817@25\"},\"cat\":{\"max\":5.485611964672898e-13,\"diff\":0,\"at\":\"Q8WZ42@757\"}},\"errors\":[]}",
+      "wall ms",
+      6464
+    ],
+    [
+      "PASS finished",
+      "file-011-parity",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      0,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 4,
+  "external": [],
+  "requests": 0,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

@@ -1,3 +1,4 @@
+import {boundaryTotals} from '../core/review.js'
 import React from 'react'
 import {ShieldCheck,ChartSpline,Database,BookOpen,Search,Layers} from 'lucide-react'
 import {Header,Ext,Filter,Empty,Btn,num,useLens} from './UI.jsx'
@@ -10,7 +11,7 @@ export function Methods(){
   const rows=cards.filter(c=>(group==='all'||(group==='online'?c.mode.includes('在线'):group===c.mode))&&[c.name,c.area,c.note,c.permission,c.api,c.download].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
   const n= catalog.rows.filter(r=>r.role).length
   return <>
-    <Header icon={BookOpen} title="数据与方法" sub="核对版本、覆盖范围、使用许可和引用来源。"><span className="pl-tag">PhaseLens 0.1.0</span></Header>
+    <Header icon={BookOpen} title="数据与方法" sub="核对版本、覆盖范围、使用许可和引用来源。"><span className="pl-tag">PhaseLens 0.1.1</span></Header>
     <section className="pl-resource-stats">
       {[
         [Database,'审阅蛋白',num(catalog.rows.length),'UniProtKB 2026_04 · 人和小鼠'],
@@ -29,13 +30,13 @@ export function Methods(){
         <details><summary>比较分数在参考集中的位置</summary><p>点击蛋白分析的相分离倾向卡片，可对照 20,372 条人类和 17,236 条小鼠审阅主序列。保留至少 21 aa 且仅含标准氨基酸的条目，各条目等权。覆盖率按 0.1 个百分点取整，四分位数按向上取整的顺序统计量计算。参考集含当前已收录蛋白，不按长度或功能校正。</p></details>
         <details><summary>组成、电荷与低复杂度</summary><p>NCPR 按 K、R 各 +1，D、E 各 −1，其他按 0。疏水性使用 Kyte–Doolittle 标度。与逐位组成熵均为 21 aa 居中窗口，末端按可用长度计算。低复杂度采用 20 aa 内残基种类不超过 7 的窗口并集，不等同于 SEG。</p></details>
         <details><summary>计算实现与复核</summary>
-          <p>从固定版本导出原始数值参数，在设备端运行。对照 294 条、196,896 个残基上的 Windows 原版结果。V2 和 V3 的无序区边界均吻合，保留四位小数时的最大分差为 0.0001。catGRANULE 全长分数一致。复核验证了实现一致性，不能替代生物学准确性评估。</p></details>
+          <p>在 Windows 对照 37,608 条人鼠参考序列，共 21,223,316 个残基。与原程序相比，V3 和 V2 四位小数分数的最大差值为 0.0001，默认区段分别有 {boundaryTotals.v3} 条和 {boundaryTotals.v2} 条蛋白存在差异。相关条目可展开「Windows 原程序对照」核对位置。catGRANULE 全长分数一致。复核用于检查程序实现，无法估计生物学准确率。</p></details>
       </section>
       <section className="pl-card pl-explain"><h2><ShieldCheck size={18}/>来源和隐私</h2>
         <p>分析面板只在本地浏览器计算输入序列，默认读取插件包。未把自定义 FASTA 标题当作公开编号。最近分析仅位于当前会话内，可从右上角清空。</p>
         <p>{io.online?'点击联网查询时，DSH 所在主机会向所列来源发送公开编号或筛选项。使用远程 DSH 时，主机可以看到请求的公共资源。讨论草稿发出后才会交给对话模型。':'当前是离线试用页，不含 DSH 对话和联网检索。外部链接由浏览器另行打开。'}</p>
         <p>数据从 <Ext href="https://www.uniprot.org/help/license">UniProtKB</Ext> 和 <Ext href="https://doi.org/10.5281/zenodo.21844811">Gene Ontology</Ext> 选取、规范化及关联。遵循 <Ext href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Ext>。角色依据 <Ext href="https://github.com/PPMC-lab/llps-datasets">PPMC-lab</Ext> 的 MIT 数据集。请保留归属和版本。</p>
-        <p className="pl-inline wrap"><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.0/METHODS.md">方法细节</Ext><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.0/SOURCES.md">引用清单</Ext><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.0/NOTICES.md">许可声明</Ext><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.0/PRIVACY.md">数据流向</Ext></p>
+        <p className="pl-inline wrap"><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.1/METHODS.md">方法细节</Ext><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.1/SOURCES.md">引用清单</Ext><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.1/NOTICES.md">许可声明</Ext><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.1/PRIVACY.md">数据流向</Ext></p>
         <p className="pl-small">仅用于研究参考。数据库标注的角色可能因实验体系而异。定位、共同出现或体外液滴都不能单独确认体内驱动作用。</p>
       </section>
     </div>

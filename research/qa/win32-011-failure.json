@@ -1,0 +1,45 @@
+{
+  "prefix": "win32-011-failure",
+  "target": "failure",
+  "logs": [
+    [
+      "PASS",
+      "win32-011-failure",
+      "initial",
+      "1320x966",
+      "startup ms",
+      10634,
+      "to graph after DOM/open",
+      283,
+      "two frames",
+      81,
+      "worker events",
+      1
+    ],
+    [
+      "PASS mismatched record, malformed, timeout, rate limit, offline, cancel, stale results and session reset",
+      10
+    ],
+    [
+      "PASS finished",
+      "win32-011-failure",
+      "errors",
+      0,
+      "warnings",
+      2,
+      "transport calls",
+      18,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 2,
+  "external": [],
+  "requests": 18,
+  "warnings": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+  ],
+  "failures": [],
+  "ok": true
+}

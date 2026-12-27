@@ -1,0 +1,13 @@
+{
+  "platform": "Windows x64",
+  "cli": "dsh.cmd",
+  "dsh": "0.3.0-rc.5",
+  "profile": "isolated",
+  "gitOnPath": false,
+  "path": "local file with Chinese characters and space",
+  "sha256": "abfe3fe6e2381cb01c39cf4718a927e5a7c3bda948ddb5e9c5eadbb54d0ead22",
+  "addMs": 1044,
+  "patchCount": 1,
+  "removed": true,
+  "ok": true
+}

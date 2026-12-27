@@ -1,0 +1,41 @@
+{
+  "prefix": "win32-011-upgrade",
+  "target": "upgrade",
+  "logs": [
+    [
+      "PASS",
+      "win32-011-upgrade",
+      "initial",
+      "1320x966",
+      "startup ms",
+      10506,
+      "to graph after DOM/open",
+      308,
+      "two frames",
+      118,
+      "worker events",
+      1
+    ],
+    [
+      "PASS update from 0.1.0 to 0.1.1, Lhx3, STX3"
+    ],
+    [
+      "PASS finished",
+      "win32-011-upgrade",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      8,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 1,
+  "external": [],
+  "requests": 8,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

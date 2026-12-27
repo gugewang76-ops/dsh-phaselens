@@ -2,7 +2,7 @@
 
 **在 DeepSeek Harness 里读蛋白序列、比较固有无序区和相分离倾向、追查无膜细胞器中的实验证据。** 支持 Windows。模型和人鼠参考数据随包提供，日常分析不需要 Python、GPU 或 API 密钥。
 
-[下载 DSH 插件](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/dsh-phaselens-0.1.0.tgz)　·　[下载独立离线页](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/PhaseLens.html)　·　[校验值](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/SHA256SUMS.txt)　·　[Windows 实测](docs/WINDOWS.md)　·　[方法与局限](METHODS.md)　·　[33 项资源与许可](SOURCES.md)
+[下载 DSH 插件](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz)　·　[下载独立离线页](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/PhaseLens.html)　·　[校验值](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/SHA256SUMS.txt)　·　[Windows 实测](docs/WINDOWS.md)　·　[方法与局限](METHODS.md)　·　[33 项资源与许可](SOURCES.md)
 
 ![人源 G3BP1 的区段、相分离倾向和参考排名](screenshots/01-protein.png)
 
@@ -10,19 +10,19 @@
 
 支持 DSH 0.3.0-rc.3 起的 0.3 系列，当前实测覆盖范围见[验证记录](docs/QA.md)。请选择一种入口。
 
-**从 DSH 的「发现」安装。** 在「插件」页找到「实验性插件」，开启「自定义插件索引」。进入「发现 → 添加索引源」，填写下方地址。在此索引内搜索“凝聚镜”“PhaseLens”或“LLPS”，核对来源及版本后点「安装」。这是本项目的作者索引，与第三方公共目录分开维护。[DSH 官方索引指南](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)
+**从 DSH 的「发现」安装。** 在「插件」页找到「实验性插件」，开启「自定义插件索引」。进入「发现 → 添加索引源」，填写下方地址。在此索引内搜索“凝聚镜”“PhaseLens”或“LLPS”，核对来源及版本后点「安装」，安装完成后点「立即启用」。这是本项目的作者索引，与第三方公共目录分开维护。[DSH 官方索引指南](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)
 
 ```text
 https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json
 ```
 
-**直接装发行包。** 在 DSH 已加入 PATH 的终端中执行下面的命令，或先[下载压缩包](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/dsh-phaselens-0.1.0.tgz)，再将命令中的 URL 换成下载文件的完整路径。安装后打开侧栏的「凝聚镜」。若尚未出现，请完整退出 DSH 后重新打开，并确认使用同一配置。
+**直接装发行包。** 在 DSH 已加入 PATH 的终端中执行下面的命令，或先[下载压缩包](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz)，再将命令中的 URL 换成下载文件的完整路径。安装后打开侧栏的「凝聚镜」。若尚未出现，请完整退出 DSH 后重新打开，并确认使用同一配置。
 
 ```powershell
-dsh plugin add https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/dsh-phaselens-0.1.0.tgz
+dsh plugin add https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz
 ```
 
-**直接试用。** 将 [PhaseLens.html](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/PhaseLens.html) 完整下载到本机，用新版 Edge 或 Chrome 打开。内置相同分析、图谱、批量比较和导出能力。在线专库查询和对话工具需要 DSH 版。
+**直接试用。** 将 [PhaseLens.html](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/PhaseLens.html) 完整下载到本机，用新版 Edge 或 Chrome 打开。内置相同分析、图谱、批量比较和导出能力。在线专库查询和对话工具需要 DSH 版。
 
 ## 用三分钟试一遍
 
@@ -37,6 +37,8 @@ dsh plugin add https://github.com/gugewang76-ops/dsh-phaselens/releases/download
 ![按相对长度并排对照八条蛋白的默认无序区与局部倾向](screenshots/05-profiles.png)
 
 更多界面见[选区解读](screenshots/02-selection.png)、[可交互散点图](screenshots/04-scatter.png)、[参考集分布](screenshots/06-reference.png)、[LLPS 角色](screenshots/07-roles.png)和[深色轨道对照](screenshots/08-dark.png)。
+
+**查看数值差异。** 搜索 STX3（Q13277）。展开「Windows 原程序对照」，点击「V3 · 第 20 位」。本插件的默认区段是 1–19，原程序在这台 Windows 电脑上为 1–20。该处平滑分数非常接近 0.5。两套结果都保留在摘要里。提示只针对已核对的内置序列。
 
 ## 覆盖范围与限制
 
@@ -53,6 +55,10 @@ dsh plugin add https://github.com/gugewang76-ops/dsh-phaselens/releases/download
 
 用户输入的序列在面板的浏览器内计算。在线按钮只请求所选公共编号或筛选条件。导出的文件、用户主动发出的对话和外部链接有各自的数据边界，详见[隐私说明](PRIVACY.md)。本插件用于科研参考。
 
+## 版本记录
+
+0.1.1 修正无序区覆盖率恰好在分档中点时的显示和查询。小鼠 Lhx3（P50481）有 203 / 400 个残基位于默认无序区。原始覆盖率为 50.75%，按 50.8% 比较时，参考集中达到或超过该档的有 3,824 条。平滑步骤改用整数权重处理四位小数分数，避免等于 0.5 的位置因浮点误差被归入无序区。重新计算两物种参考分布。对于原程序复算中仍有边界差异的记录，新增可定位的对照面板。模型权重和序列保持不变。[发布验收](docs/RELEASE-QA.md)
+
 ## 维护与引用
 
 - [设计与验收依据](docs/设计与验收.md) · [测试和复现](docs/QA.md) · [Windows 原程序结果](research/windows/results/scores.tsv)
@@ -62,4 +68,4 @@ dsh plugin add https://github.com/gugewang76-ops/dsh-phaselens/releases/download
 
 ## English
 
-PhaseLens is a Chinese-language protein analysis sidebar for DeepSeek Harness. Use a UniProt accession or local FASTA to view intrinsic disorder, sequence-based LLPS propensity, evidence and comparative residue plots. The sequence models run locally. PSAP is available only for its frozen human cohort. Optional database calls use public identifiers or filters. A standalone offline HTML build is available on the [release page](https://github.com/gugewang76-ops/dsh-phaselens/releases/tag/v0.1.0). The scores are research aids and do not establish phase separation in a given biological setting.
+PhaseLens is a Chinese-language protein analysis sidebar for DeepSeek Harness. Use a UniProt accession or local FASTA to view intrinsic disorder, sequence-based LLPS propensity, evidence and comparative residue plots. The sequence models run locally. PSAP is available only for its frozen human cohort. Optional database calls use public identifiers or filters. A standalone offline HTML build is available on the [release page](https://github.com/gugewang76-ops/dsh-phaselens/releases/tag/v0.1.1). The scores are research aids and do not establish phase separation in a given biological setting.

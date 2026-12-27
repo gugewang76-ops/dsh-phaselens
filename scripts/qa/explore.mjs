@@ -28,7 +28,38 @@ export async function exercise({page,root,btn,click,el,label,txt,nav,seen,ready,
   await label(/叠加 V2/).uncheck()
   await label('低复杂度区域').uncheck()
   await click('轨道')
+  await search('P50481','Lhx3')
+  assert.equal(await el('.pl-metric.blue strong').innerText(),'50.8%')
+  await el('.pl-metric.purple').click()
+  await seen('50.8%',dialog)
+  await seen(/3,824 条/,dialog)
+  if(extra)await picture('midpoint')
+  await page.keyboard.press('Escape');await hidden(dialog)
+  record('PASS Lhx3 203/400 at the 50.75% midpoint, mouse reference count 3824')
+  if(!['smoke','quick'].includes(target)){
+    await search('Q96CX6','LRRC58')
+    assert.equal(await el('.pl-review').count(),0)
+    await seen('1–19',el('.pl-regions'))
+    await search('Q13277','STX3')
+    await el('.pl-review summary').click()
+    await seen('1–19',el('.pl-review'))
+    await seen('1–20',el('.pl-review'))
+    assert.deepEqual(await el('.pl-review table td.diff').allInnerTexts(),['外','内'])
+    assert.equal(await el('.pl-review table th.diff').first().evaluate(t=>t.firstChild.nodeValue),'20')
+    if(extra){await mainTop();await picture('windows-reference')}
+    await click('V3 · 第 20 位',el('.pl-review'))
+    await seen('选区解读')
+    assert.equal(await el('.pl-cut code').innerText().then(x=>x.length),1)
+    await el('.pl-overview').waitFor()
+    await click('重置到全长')
+    if(target!=='mobile'){
+       const md=await exportData(/分析摘要/,{match:/Q13277.md$/})
+       assert(md.includes('Windows 原程序对照')&&md.includes('归属不同的位置　20'))
+    }
+    record('PASS Q13277 numerical comparison and one-residue selection')
+  }
   await search('Q13283','G3BP1')
+  assert.equal(await el('.pl-review').count(),0)
   record('PASS reference sets, selection, zoom, tracks and UniProt lookup')
   if(['smoke','quick','fallback'].includes(target))return
   await nav('凝聚体图谱')

@@ -1,0 +1,41 @@
+{
+  "prefix": "linux-0.3.0-rc.3-smoke",
+  "target": "smoke",
+  "logs": [
+    [
+      "PASS",
+      "linux-0.3.0-rc.3-smoke",
+      "initial",
+      "1320x966",
+      "startup ms",
+      15247,
+      "to graph after DOM/open",
+      967,
+      "two frames",
+      25,
+      "worker events",
+      1
+    ],
+    [
+      "PASS reference sets, selection, zoom, tracks and UniProt lookup"
+    ],
+    [
+      "PASS finished",
+      "linux-0.3.0-rc.3-smoke",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      8,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 1,
+  "external": [],
+  "requests": 8,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

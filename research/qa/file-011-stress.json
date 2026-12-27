@@ -1,0 +1,51 @@
+{
+  "prefix": "file-011-stress",
+  "target": "stress",
+  "logs": [
+    [
+      "PASS",
+      "file-011-stress",
+      "initial",
+      "1360x966",
+      "startup ms",
+      390,
+      "to graph after DOM/open",
+      218,
+      "two frames",
+      23,
+      "worker events",
+      1
+    ],
+    [
+      "PASS unavailable model and TTN",
+      34350,
+      "aa"
+    ],
+    [
+      "PASS rapid switching, limits, oversize file, atomic add, stop/resume, 120 records, 200000 aa in ms (resume)",
+      4616,
+      "已完成 0 / 120"
+    ],
+    [
+      "PASS single 50,000 aa and session cleanup"
+    ],
+    [
+      "PASS finished",
+      "file-011-stress",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      0,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 5,
+  "external": [],
+  "requests": 0,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

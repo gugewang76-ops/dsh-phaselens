@@ -1,6 +1,6 @@
 {
   "name": "dsh-phaselens",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "凝聚镜 · PhaseLens | Protein disorder and LLPS prediction, condensate atlases, evidence and batch comparisons in DeepSeek Harness.",
   "license": "SEE LICENSE IN LICENSE.md",

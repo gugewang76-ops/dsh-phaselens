@@ -9,6 +9,9 @@ const pkg=await json('package.json')
 const tgz=process.argv[2]||'build/'+pkg.name+'-'+pkg.version+'.tgz'
 const digest=file=>createHash('sha256').update(file).digest('hex')
 assert.equal(pkg.name,'dsh-phaselens')
+assert.equal(pkg.version,'0.1.1')
+assert.equal((await json('package-lock.json')).packages[''].version,pkg.version)
+assert((await readFile('lib/client.js','utf8')).includes('PhaseLens '+pkg.version))
 assert(pkg.dsh?.bundle?.patch===pkg.exports['./cordis.patch.yml'])
 assert(pkg.dsh?.client?.platform==='web')
 for(const k of ['dependencies','optionalDependencies','peerDependencies','bundledDependencies'])assert(!Object.keys(pkg[k]??{}).length,k)
@@ -66,7 +69,7 @@ for(const [,k,data] of html.matchAll(/<script type="application\/octet-stream" i
    found.add(path)
 }
 assert.equal(found.size,301)
-for(const path of ['LICENSE.md','NOTICES.md','README.md','SOURCES.md','METHODS.md','PRIVACY.md','docs/WINDOWS.md','docs/QA.md']){
+for(const path of ['LICENSE.md','NOTICES.md','README.md','SOURCES.md','METHODS.md','PRIVACY.md','docs/WINDOWS.md','docs/QA.md','docs/RELEASE-QA.md']){
  const data=await readFile(path,'utf8')
  for(const [,relative] of data.matchAll(/\]\((?!https?:\/\/|#)([^)]+)\)/g)){
    const ref=relative.split('#')[0]

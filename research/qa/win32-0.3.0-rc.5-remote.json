@@ -1,0 +1,53 @@
+{
+  "prefix": "win32-0.3.0-rc.5-remote",
+  "target": "remote",
+  "logs": [
+    [
+      "PASS",
+      "win32-0.3.0-rc.5-remote",
+      "initial",
+      "1320x966",
+      "startup ms",
+      9935,
+      "to graph after DOM/open",
+      259,
+      "two frames",
+      81,
+      "worker events",
+      1
+    ],
+    [
+      "DisProt non-overlapping display spans",
+      3
+    ],
+    [
+      "DisProt matched disorder",
+      16
+    ],
+    [
+      "PASS isoform exact id, separate 341-aa sequence and no inherited PSAP"
+    ],
+    [
+      "live UI",
+      "[{\"kind\":\"mlo\",\"id\":\"Q13283\",\"status\":\"ok\",\"n\":17,\"ms\":2333},{\"kind\":\"papers\",\"id\":\"\",\"status\":\"ok\",\"n\":8,\"ms\":977},{\"kind\":\"phase\",\"id\":\"Q13283\",\"status\":\"empty\",\"n\":0,\"ms\":1322},{\"kind\":\"af\",\"id\":\"Q13283\",\"status\":\"ok\",\"n\":1,\"ms\":767},{\"kind\":\"mobi\",\"id\":\"Q13283\",\"status\":\"ok\",\"n\":116,\"ms\":868},{\"kind\":\"interpro\",\"id\":\"Q13283\",\"status\":\"ok\",\"n\":8,\"ms\":274},{\"kind\":\"phase\",\"id\":\"P35637\",\"status\":\"ok\",\"n\":1,\"ms\":301},{\"kind\":\"dis\",\"id\":\"P04637\",\"status\":\"ok\",\"n\":63,\"ms\":1133},{\"kind\":\"list\",\"id\":\"\",\"status\":\"ok\",\"n\":176,\"ms\":13148},{\"kind\":\"members\",\"id\":\"\",\"status\":\"ok\",\"n\":25,\"ms\":655},{\"kind\":\"members\",\"id\":\"\",\"status\":\"ok\",\"n\":25,\"ms\":638},{\"kind\":\"uni\",\"id\":\"P22626-2\",\"status\":\"ok\",\"n\":1,\"ms\":881},{\"kind\":\"mlo\",\"id\":\"P22626-2\",\"status\":\"ok\",\"n\":5,\"ms\":598},{\"kind\":\"uni\",\"id\":\"P00549\",\"status\":\"ok\",\"n\":1,\"ms\":263}]"
+    ],
+    [
+      "PASS finished",
+      "win32-0.3.0-rc.5-remote",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      23,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 1,
+  "external": [],
+  "requests": 23,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

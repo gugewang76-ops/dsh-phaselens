@@ -1,3 +1,4 @@
+import {percentage} from '../core/fractions.js'
 import React,{useContext,useEffect,useId,useRef,useState} from 'react'
 import {X,Check,ChevronLeft,ChevronRight,ChevronDown,ExternalLink,Info,Copy,LoaderCircle,Search,AlertCircle} from 'lucide-react'
 import {ROLE,roleHint,taxText} from '../core/library.js'
@@ -5,7 +6,7 @@ import {pmidUrl} from '../core/references.js'
 export const Context=React.createContext()
 export const useLens=()=>useContext(Context)
 export const fmt=(x,d=3)=>x==null||!Number.isFinite(x)?'—':x.toFixed(d)
-export const pct=(x,d=1)=>x==null||!Number.isFinite(x)?'—':(100*x).toFixed(d)+'%'
+export const pct=percentage
 export const num=n=>n==null?'—':n.toLocaleString('en-US')
 export const textRange=([a,b])=>a===b?num(a):num(a)+'–'+num(b)
 export const nameOf=p=>p.source==='input'?p.gene:p.gene+' · '+p.id

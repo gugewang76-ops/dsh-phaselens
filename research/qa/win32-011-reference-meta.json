@@ -1,0 +1,20 @@
+{
+  "mode": "meta",
+  "version": "3.11.18",
+  "reviewed": 37714,
+  "excluded": 106,
+  "checked": 37608,
+  "residues": 21223316,
+  "sequencesByTaxon": {
+    "9606": 20372,
+    "10090": 17236
+  },
+  "residuesByTaxon": {
+    "9606": 11409645,
+    "10090": 9813671
+  },
+  "fingerprint": "e1b74246eaee726df55e30d2504d88ae948ce8f8fa9385f5a7c9a3872386f53e",
+  "elapsed": 1217.759,
+  "cpu": 1191.938,
+  "peakWorkingSetMiB": 1436.84
+}

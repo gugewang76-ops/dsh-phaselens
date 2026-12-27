@@ -1,0 +1,19 @@
+{
+  "version": "0.1.1",
+  "package": {
+    "file": "dsh-phaselens-0.1.1.tgz",
+    "bytes": 20660044,
+    "sha256": "abfe3fe6e2381cb01c39cf4718a927e5a7c3bda948ddb5e9c5eadbb54d0ead22"
+  },
+  "viewer": {
+    "file": "PhaseLens.html",
+    "bytes": 27620251,
+    "sha256": "b33cfdaa8fe6a81948f1962ca57394ff07c35eb04ed79b25478f4f939408763a"
+  },
+  "node": "24.22.3",
+  "npm": "11.16.0",
+  "tests": 35,
+  "packageFiles": 318,
+  "embeddedAssets": 301,
+  "screenshots": 8
+}

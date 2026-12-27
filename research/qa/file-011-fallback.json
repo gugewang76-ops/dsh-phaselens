@@ -1,0 +1,47 @@
+{
+  "prefix": "file-011-fallback",
+  "target": "fallback",
+  "logs": [
+    [
+      "PASS",
+      "file-011-fallback",
+      "initial",
+      "1360x966",
+      "startup ms",
+      553,
+      "to graph after DOM/open",
+      264,
+      "two frames",
+      133,
+      "worker events",
+      0
+    ],
+    [
+      "PASS Lhx3 203/400 at the 50.75% midpoint, mouse reference count 3824"
+    ],
+    [
+      "PASS Q13277 numerical comparison and one-residue selection"
+    ],
+    [
+      "PASS reference sets, selection, zoom, tracks and UniProt lookup"
+    ],
+    [
+      "PASS finished",
+      "file-011-fallback",
+      "errors",
+      0,
+      "warnings",
+      0,
+      "transport calls",
+      0,
+      "external domains",
+      0
+    ]
+  ],
+  "workerEvents": 0,
+  "external": [],
+  "requests": 0,
+  "warnings": [],
+  "failures": [],
+  "ok": true
+}

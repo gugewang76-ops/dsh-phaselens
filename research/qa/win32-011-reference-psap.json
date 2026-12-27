@@ -1,0 +1,20 @@
+{
+  "mode": "psap",
+  "version": "3.9.25",
+  "reviewed": 37714,
+  "excluded": 106,
+  "checked": 20372,
+  "residues": 11409645,
+  "sequencesByTaxon": {
+    "9606": 20372,
+    "10090": 0
+  },
+  "residuesByTaxon": {
+    "9606": 11409645,
+    "10090": 0
+  },
+  "fingerprint": "45c6aaee6fa3340bdda9bea50d29fca9fb2b0345aa6a9aa639ce6f09e9ff9a55",
+  "elapsed": 1.757,
+  "cpu": 1.25,
+  "peakWorkingSetMiB": 81.45
+}

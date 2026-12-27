@@ -1,3 +1,4 @@
+import {Review} from './Review.jsx'
 import React,{useState,useMemo,useRef} from 'react'
 import {Search,ChevronRight,ArrowUpRight,ClipboardPaste,Dna,ArrowRightLeft,FileDown,ArrowRight,ScanLine,Layers,SlidersHorizontal,Check,X,Cloud,Focus,FileUp,ShieldCheck,ZoomIn} from 'lucide-react'
 import {Btn,Action,Ext,Role,CopyButton,Tax,Modal,Choices,Alert,fmt,pct,num,textRange,useDismiss,speciesOf,useLens} from './UI.jsx'
@@ -211,6 +212,10 @@ export function Protein(){
     {p.source==='remote'&&<Alert>这是本次从 UniProtKB 读取的在线条目，与内置索引分开显示。{isIsoform(p.id)?'已核对异构体编号，不沿用主序列的注释或排名。':''}</Alert>}
     {error?<Alert kind="warn">{error} 保留可查的参考资料，未生成预测曲线。</Alert>:<>
       <Metrics {...{p,d,spans,spec,jump}} reference={()=>display('reference')} settings={()=>display('rules')}/>
+      <Review p={p} d={d} spec={spec} focus={r=>{
+        focus(r)
+        requestAnimationFrame(()=>svgRef.current?.closest('.pl-workbench')?.scrollIntoView({block:'nearest'}))
+      }}/>
       <section className="pl-workbench" id="pl-chart">
         <Plot {...{p,d,spans,selection,view,setView,extra,svgRef}} setSelection={selectRange} importLine={()=>display('import')} onExport={()=>onExport('svg')}/>
         <Aside {...{p,d,spans,spec,jump,focus,dis}} range={selection} choose={selectRange} settings={()=>display('rules')}/>
