@@ -1,0 +1,107 @@
+{
+  "market": "dshmarket@1.89.1",
+  "host": "Windows DSH Desktop 0.3.0-rc.5",
+  "configuration": "Temporary fresh DSH profiles using the public catalog. No custom sources, no owner index, no public listing fixture.",
+  "client": "Headless Edge with the Windows Desktop loopback web service",
+  "listing": {
+    "url": "https://awesome-dsh-plugin.com/zh/p/gugewang76-ops/dsh-phaselens/",
+    "alternate": "https://awesome-dsh-plugin.com/p/gugewang76-ops/dsh-phaselens/",
+    "proposal": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27264",
+    "mergedAt": "2026-12-28T19:49:46Z",
+    "mergeCommit": "51bb1ccd47112160b5b1547bb72746a301da0b50",
+    "source": "https://awesome-dsh-plugin.com/plugins.json",
+    "checkedAt": "2026-12-29T00:30:25.748Z",
+    "catalogSize": 18103,
+    "matchedEntries": 1,
+    "name": "dsh-phaselens",
+    "owner": "gugewang76-ops",
+    "tarball": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz",
+    "icon": "https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/assets/icon.png",
+    "previewURLs": 8,
+    "previewHEAD200": 8
+  },
+  "controls": {
+    "alternateFeed": "https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json",
+    "checkedAt": "2026-12-29T00:30:26.276Z",
+    "entries": 9339,
+    "listedInAlternateFeed": false
+  },
+  "searchTerms": [
+    "凝聚镜",
+    "LLPS",
+    "IDR",
+    "PhaseLens",
+    "metapredict",
+    "PSAP",
+    "无膜细胞器",
+    "catGRANULE",
+    "相分离",
+    "蛋白质",
+    "固有无序区",
+    "dsh-phaselens",
+    "液液相分离",
+    "凝聚体",
+    "FASTA",
+    "MLOsMetaDB",
+    "disorder",
+    "membraneless"
+  ],
+  "runs": [
+    {
+      "started": "2026-12-29T00:30:42.260Z",
+      "finished": "2026-12-29T00:31:37.010Z",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "searchesMatched": 18,
+      "confirmedTarball": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz",
+      "installMs": 8939,
+      "reload": "browser reload",
+      "verified": "PhaseLens 0.1.1, G3BP1, 0.900",
+      "removed": true
+    },
+    {
+      "started": "2026-12-29T00:32:33.123Z",
+      "finished": "2026-12-29T00:33:41.333Z",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "searchesMatched": 18,
+      "confirmedTarball": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz",
+      "installMs": 8910,
+      "reload": "market refresh button",
+      "verified": "PhaseLens 0.1.1, G3BP1, 0.900",
+      "removed": true,
+      "note": "The optional region check by text alone did not target the region button reliably. The third run targeted the dedicated region control and confirmed the result."
+    },
+    {
+      "started": "2026-12-29T00:34:27.765Z",
+      "finished": "2026-12-29T00:35:31.751Z",
+      "viewport": [
+        1424,
+        908
+      ],
+      "searchesMatched": 18,
+      "confirmedTarball": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz",
+      "installMs": 8906,
+      "reload": "market refresh button",
+      "verified": "PhaseLens 0.1.1, G3BP1, 0.900",
+      "removed": true,
+      "region": {
+        "range": "140–342",
+        "length": 203,
+        "second": "412–466",
+        "cover": "55.4%",
+        "psap": "0.3025",
+        "zoomAndReset": true
+      },
+      "fus": "0.930"
+    }
+  ],
+  "notes": [
+    "The elapsed interval runs from the confirmation click until the market UI reported completion. This includes the test's UI waits. No download rate is inferred.",
+    "Some preview thumbnails were still loading in the first capture. Runs two and three waited for image decoding. The four published screenshots are from the second run."
+  ]
+}

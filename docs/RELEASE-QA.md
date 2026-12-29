@@ -2,16 +2,30 @@
 
 本版对照以 UniProtKB 2026_04 人和小鼠审阅主序列为准。适用范围、三个原始程序的安装、运行速度和资源见 [Windows 部署与计算验证](WINDOWS.md)。[首发版的独立验收记录](ARCHIVE-010.md)保留供版本对照。
 
-## 公开地址的复验
+## 从插件市场的公共目录安装
+
+[凝聚镜中文条目](https://awesome-dsh-plugin.com/zh/p/gugewang76-ops/dsh-phaselens/) · [英文条目](https://awesome-dsh-plugin.com/p/gugewang76-ops/dsh-phaselens/) · [合并记录](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27264) · [三轮安装记录](../research/qa/win32-011-default-market.json)
+
+社区在 2026-12-28 19:49 UTC 合并申请。2026-12-29 00:30 UTC 从[公共目录](https://awesome-dsh-plugin.com/plugins.json)读取 18,103 条记录，按仓库地址和名称查到一条凝聚镜。核对发布包的完整 URL、开发者和八张图的预览链接。公开条目没有单独的 npm 版本号。可在安装前查看压缩包名，在安装后打开「数据与方法」核对版本。
+
+1. 已有 DSH Market 时，进入「插件市场 → 发现」，[搜索“凝聚镜”](market/01-search.png)或“LLPS”。直接使用公共目录。
+2. 核对 `gugewang76-ops` 和 `dsh-phaselens`，点「安装」。[展开安装命令](market/02-confirm.png)，确认来自本仓库的 `dsh-phaselens-0.1.1.tgz`，点「确认安装」。
+3. 出现「已安装」后点右上方的[刷新页面](market/03-reload.png)。从左栏打开[凝聚镜](market/04-sidebar.png)。
+
+三次使用独立临时配置，Windows DSH 0.3.0-rc.5 配合 dshmarket 1.89.1，使用无头 Edge 操作实际回环 Web 界面。均未添加作者索引或自定义目录。每次均命中 18 个检索词，包括凝聚镜、LLPS、IDR、液液相分离、无膜细胞器和 FASTA。从点击确认到检测到安装完成分别用时 8.939、8.910 和 8.906 秒，包含测试程序等待界面的时间。三轮均核对版本 0.1.1、人源 G3BP1 的 0.900 和卸载。第一轮主动重载，后两轮点「刷新页面」。首轮截取卡片时预览加载尚未完成，第二轮等待加载后截图。
+
+第三轮在 1424 × 908 窗口里进一步核对 G3BP1 的两个无序区、55.4% 覆盖率和 0.3025 PSAP 参考值。点击右侧 140–342 区段，选区显示 203 aa，放大后恢复全长，再切换到 FUS 并核对 0.930。第二轮的附加选择测试通过文字找区段，图中的坐标和卡片同名，未能确认选中。第三轮明确使用区段按钮。
+
+## 发行包与作者索引的复验
 
 2026-12-27 UTC 发布 [0.1.1](https://github.com/gugewang76-ops/dsh-phaselens/releases/tag/v0.1.1)。实际安装提交为 [dcd9b6c005](https://github.com/gugewang76-ops/dsh-phaselens/commit/dcd9b6c0056d1f5cb65967091796d0e7e99adc02)。公开[安装包](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz)、[离线页](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/PhaseLens.html)和[校验文件](https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/SHA256SUMS.txt)分别从 Windows 和 Linux 下载，均与已测构建一致。可使用[发布校验记录](../research/qa/public-011.json)核对哈希和大小。
 
 - [Windows 原生「发现」](../research/qa/win32-011-market.json)中，添加[作者索引](https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json)，搜索 11 个词，确认完整 Git 提交后安装并立即启用。通过 Lhx3 分档、STX3 复核提示、FUS、刷新、G3BP1 和移除测试。发布后原始地址的部分缓存曾返回 0.1.0。首次检测到旧提交时中止，索引刷新后重新安装成功。[含 PNG 图标的复测](../research/qa/win32-011-market-icon.json)加载 512 像素图标，从确认到启用约 8.9 秒。该次浏览器记录的外部域名 raw.githubusercontent.com 用于市场图标。
-- [另一种插件市场](../research/qa/dshmarket-011.json)使用 Windows DSH 0.3.0-rc.5 配合 [dshmarket 1.89.1](https://www.npmjs.com/package/dshmarket/v/1.89.1)，在市场的「高级 → 插件目录」添加同一索引。12 个词全部命中，含「凝聚镜」「dsh-phaselens」「相分离」「无膜细胞器」「IDR」和「LLPS」。点击「确认安装」，约 10.9 秒后观察到完成状态，刷新后核对方法页 0.1.1 和人源 G3BP1 的 0.900。随后在临时配置分别卸载。此处的来源是用户添加的目录。未对外部市场的公共目录作本地修改。
+- [插件市场的自定义目录](../research/qa/dshmarket-011.json)使用 Windows DSH 0.3.0-rc.5 配合 [dshmarket 1.89.1](https://www.npmjs.com/package/dshmarket/v/1.89.1)，在市场的「高级 → 插件目录」添加同一索引。12 个词全部命中，含「凝聚镜」「dsh-phaselens」「相分离」「无膜细胞器」「IDR」和「LLPS」。点击「确认安装」，约 10.9 秒后观察到完成状态，刷新后核对方法页 0.1.1 和人源 G3BP1 的 0.900。随后在临时配置分别卸载。此处的来源是用户添加的目录。未对外部市场的公共目录作本地修改。
 - [Windows 发行网址](../research/qa/win32-011-public.json)和[不含 Git 的测试 PATH](../research/qa/win32-011-url-no-git.json)都用公开的 tgz 地址安装成功。前者还核对了跨库查询和四项工具往返。使用 tgz 无需配置作者索引。
 - [Linux 发行网址](../research/qa/linux-011-public.json)首次尝试在 HEAD 请求重复失败后由 180 秒测试限制终止。匿名下载正常，随后同一 URL 重试通过安装、联网查询、模拟模型的工具协议和卸载。另有[先下载再本地安装](../research/qa/linux-011-downloaded.json)的检查。这两轮 Linux 启动均有短暂的 DSH 连接重试警告，最终完成。
 
-### 已安装 dshmarket 的用户
+### 公共目录尚未同步时的备用方法
 
 1. 在 DSH 左侧打开「插件」，滚动到「已安装插件」，点列表里的「插件市场」。
 2. 找到插件详情内的市场配置，展开「高级」，在「插件目录」点「添加目录」，填写 [index.json](https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json) 的完整地址并确认。
@@ -86,6 +100,6 @@
 
 [第 1 轮](../research/qa/win32-011-memory-1-private.json) · [第 2 轮](../research/qa/win32-011-memory-2-private.json) · [第 3 轮](../research/qa/win32-011-memory-3-private.json)
 
-## 作者目录和公共目录的区别
+## 两个检索入口的区别
 
-[作者索引](https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json)与第三方[社区目录收录申请](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27264)各自维护。安装时请核对仓库和版本。[社区公共目录](https://github.com/dsh-market/dsh-market#submit-your-plugin)单独审核并同步收录结果。上面的两条检索路径均显式添加作者索引。
+DSH Market 的[公共市场](https://awesome-dsh-plugin.com/zh/p/gugewang76-ops/dsh-phaselens/)已收录凝聚镜。DSH 自带「发现」可以使用[作者索引](https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json)。检查当时，另一份供原生「发现」使用的[社区索引](https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json)有 9,339 个条目，未查到本插件。不同入口的收录范围与刷新时间可能不同。与 DSH Market 直装的压缩包相比，作者索引通过固定 Git 提交安装同一版本。
