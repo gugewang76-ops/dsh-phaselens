@@ -1,12 +1,12 @@
 {
   "format": 1,
   "title": {
-    "zh": "凝聚镜 · 作者索引",
-    "en": "PhaseLens · Author index"
+    "zh": "相分离实验室 · 作者索引",
+    "en": "PhaseLab · Author index"
   },
   "description": {
-    "zh": "由 gugewang76-ops 发布的凝聚镜 DSH 插件。",
-    "en": "Public PhaseLens releases by gugewang76-ops."
+    "zh": "由 gugewang76-ops 发布的相分离实验室 DSH 插件。",
+    "en": "Public PhaseLab releases by gugewang76-ops."
   },
   "metadata": {
     "categories": {
@@ -36,12 +36,12 @@
     {
       "name": "dsh-phaselens",
       "title": {
-        "zh": "凝聚镜 · PhaseLens",
-        "en": "PhaseLens · 凝聚镜"
+        "zh": "相分离实验室 · PhaseLab",
+        "en": "PhaseLab · 相分离实验室"
       },
       "description": {
-        "zh": "凝聚镜 PhaseLens 在本地预测蛋白质固有无序区（IDR）与相分离倾向，检索 LLPS 和无膜细胞器，批量对照图谱。含 metapredict、catGRANULE 2.0 序列模型及人类 PSAP 参考值。",
-        "en": "PhaseLens (凝聚镜) predicts protein disorder (IDR) and LLPS propensity with metapredict V3/V2 and sequence-based catGRANULE 2.0. Check human PSAP reference scores, search membraneless organelles and compare profiles."
+        "zh": "相分离实验室 · PhaseLab，蛋白质无序区与生物分子相分离分析平台。用 metapredict 和 catGRANULE 2.0 在本地分析固有无序区（IDR）与液液相分离（LLPS）倾向，批量比较 FASTA，查看人源 PSAP 参考值、无膜细胞器和凝聚体成员。",
+        "en": "PhaseLab (相分离实验室) predicts protein disorder (IDR) and LLPS propensity with metapredict V3/V2 and sequence-based catGRANULE 2.0. Check human PSAP reference scores, search membraneless organelles and compare profiles."
       },
       "keywords": [
         "dsh-plugin",
@@ -56,27 +56,28 @@
         "无膜细胞器",
         "蛋白质",
         "固有无序区",
-        "凝聚镜",
+        "相分离实验室",
         "PSAP",
         "phase-separation",
         "condensates",
-        "PhaseLens",
+        "PhaseLab",
         "无序蛋白",
         "生物信息学",
         "无序区",
+        "生物分子相分离",
         "液液相分离",
         "凝聚体",
+        "FASTA",
+        "MLOsMetaDB",
         "相分离预测",
         "无序预测",
         "GO",
-        "MLOsMetaDB",
         "UniProt",
-        "FASTA",
         "disorder",
         "MLO"
       ],
       "author": "gugewang76-ops",
-      "icon": "https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/dcd9b6c0056d1f5cb65967091796d0e7e99adc02/assets/icon.png",
+      "icon": "https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/6a0c55807b041c1e9b2200276dd57a206bad59cd/assets/icon.png",
       "homepage": "https://github.com/gugewang76-ops/dsh-phaselens#readme",
       "repository": {
         "url": "https://github.com/gugewang76-ops/dsh-phaselens"
@@ -90,12 +91,12 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1798394100,
+          "version": "0.2.0",
+          "publishTimestamp": 1798511498,
           "source": {
             "type": "git",
             "url": "https://github.com/gugewang76-ops/dsh-phaselens",
-            "commit": "dcd9b6c0056d1f5cb65967091796d0e7e99adc02"
+            "commit": "6a0c55807b041c1e9b2200276dd57a206bad59cd"
           },
           "engines": {
             "dsh": ">=0.3.0-rc.3 <0.4.0"
