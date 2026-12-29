@@ -17,8 +17,15 @@ export async function discover({page,record,picture,isHost}){
  const title=page.getByText('自定义插件索引',{exact:true}).first()
  await title.waitFor({timeout:18000})
  const setting=title.locator('xpath=ancestor::*[.//*[@role="switch"]][1]').getByRole('switch')
- assert.equal(await setting.count(),1)
- if(await setting.getAttribute('aria-checked')!=='true')await setting.click()
+ if(await setting.count()===1){
+   if(await setting.getAttribute('aria-checked')!=='true')await setting.click()
+ }else{
+   await title.click()
+   await page.waitForTimeout(600)
+   await picture('custom-index')
+   const enable=page.getByText('启用插件',{exact:true}).first()
+   await enable.click()
+ }
  const discover=page.getByRole('tab',{name:'发现',exact:true})
  await discover.waitFor({timeout:20000})
  await discover.click()
