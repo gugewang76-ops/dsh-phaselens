@@ -1,4 +1,6 @@
-# Windows 部署与计算验证
+# 相分离实验室 · PhaseLab · Windows 部署与计算验证
+
+0.2.0 沿用下文所列的计算方法、模型和数据。文中的原程序耗时、内存与全库核对数字属于标明的历史版本。新版安装与升级见[本次验收](https://github.com/gugewang76-ops/dsh-phaselens/blob/main/docs/RELEASE-QA.md)。
 
 测试于 2026-12-27。使用一台 Windows 11 x64 主机，系统版本 10.0.26300，Intel Core i7-14700KF，28 个逻辑处理器，31.84 GiB 内存。均用 CPU，未使用 GPU 或预测服务。以下是这台设备的观察值，不承诺其他主机的性能。
 

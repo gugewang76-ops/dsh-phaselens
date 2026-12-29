@@ -27,12 +27,12 @@ export async function serveFixture(dir){
      const task=ready&&cases[i]
      if(ready){
        report.tools=names
-       report.skill ||= JSON.stringify(body.system||'').includes('phaselens')||history.includes('使用凝聚镜查询人和小鼠')
+       report.skill ||= JSON.stringify(body.system||'').includes('phaselens')||history.includes('使用相分离实验室 PhaseLab 查询人和小鼠')
        if(i&&i<=cases.length&&history.includes(cases[i-1][2]))report.validated.push(cases[i-1][0])
        writeFileSync(join(dir,'mock-report.json'),JSON.stringify(report))
        i++
      }
-     const text=ready?'凝聚镜四项本地联调完成。':'临时测试'
+     const text=ready?'相分离实验室四项本地联调完成。':'临时测试'
      const usage={input_tokens:160,output_tokens:15,cache_creation_input_tokens:0,cache_read_input_tokens:0}
      const msg={id:'msg_qa'+i,model:body.model||model,type:'message',role:'assistant',content:[],stop_reason:null,stop_sequence:null,usage}
      const block=task?{type:'tool_use',id:'toolu_qa'+i,name:'phaselens_'+task[0],input:{}}:{type:'text',text:''}

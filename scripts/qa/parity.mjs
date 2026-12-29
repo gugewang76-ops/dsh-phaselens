@@ -9,7 +9,7 @@ export function observe(){
  window.Worker=class Watched extends Standard{
    constructor(...args){
      super(...args)
-     if(args[1]?.name!=='PhaseLens · protein analysis')return
+     if(args[1]?.name!=='PhaseLab · protein analysis')return
      this.addEventListener('message',({data})=>{
        const context=window.plReference,r=data.value
        if(!context||!r?.v3)return

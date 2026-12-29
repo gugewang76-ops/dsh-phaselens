@@ -16,7 +16,7 @@ const cap=n=>Number(n.toFixed(5))
 const descRow=r=>({accession:r.id,gene:r.gene,protein:r.title,taxon:r.tax,aa:r.n,entry:r.entry,sequenceVersion:r.version,
  role:r.role?{class:r.role,name:ROLE[r.role],sequenceMatches:r.referenceOnly?null:r.match===1}:null,uniprot:uniUrl(r.id)})
 function define(id,description,properties,required,fn){
-  definitions.push({name:'phaselens_'+id,description,parameters:{type:'object',additionalProperties:false,properties,required},
+  definitions.push({name:'phaselens_'+id,description:'相分离实验室 · PhaseLab | '+description,parameters:{type:'object',additionalProperties:false,properties,required},
     output:{schema:{type:'string'},render:(_,text)=>[{type:'text',text}]},
     async execute(args,{signal}={}){
       signal?.throwIfAborted()
@@ -46,7 +46,7 @@ define('lookup','按 query 查本地 UniProtKB 人鼠审阅蛋白。支持主编
 define('analyze','按已确认的 accession 本地计算无序区与相分离倾向。只接受公开编号，不需要上传序列。',{accession:acc},['accession'],async(a,c)=>{
   const r=await getRecord(resolve(c,a.accession)),error=checkSequence(r.seq)
   if(error)throw Error(error)
-  if(r.n>10000)throw Error('超长蛋白请在凝聚镜侧栏运行后台分析。')
+  if(r.n>10000)throw Error('超长蛋白请在相分离实验室侧栏运行后台分析。')
   const d=analyse(await getEngine(),r.seq,{compare:false})
   const review=windowsComparison(r,d)
   return {...descRow(r),...(review.length?{windowsComparison:review}:{}),coordinates:'1-based inclusive',metapredictV3:{mean:cap(d.summary.mean),fractionAtLeast05:cap(d.summary.fraction),

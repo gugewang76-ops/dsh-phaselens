@@ -31,7 +31,7 @@ try{
     const image=await page.screenshot({path,animations:'disabled'})
     console.log(path,image.length)
  }
- await page.goto(pathToFileURL(resolve('build/PhaseLens.html')).href)
+ await page.goto(pathToFileURL(resolve('build/PhaseLab.html')).href)
  await el('.pl-graph').waitFor({timeout:55000})
  assert.equal(await el('h1').innerText(),'G3BP1')
  await capture(1,952)

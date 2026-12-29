@@ -179,7 +179,7 @@ export async function queryOnline(q,opts={}){
   const transient=new Set(['UND_ERR_CONNECT_TIMEOUT','UND_ERR_SOCKET','ETIMEDOUT','ECONNRESET','EAI_AGAIN'])
   let retried=false
   const get=async u=>{
-    const init={method:'GET',redirect:'error',signal:stop,headers:{Accept:'application/json','User-Agent':'PhaseLens/0.1 (public protein references)'}}
+    const init={method:'GET',redirect:'error',signal:stop,headers:{Accept:'application/json','User-Agent':'PhaseLab/0.2.0 (public protein references)'}}
     const once=async()=>readJSON(await fetcher(u,init),q.kind==='mobi'?7e6:4e6)
     stop.throwIfAborted()
     try{return await once()}catch(err){

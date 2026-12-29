@@ -1,4 +1,4 @@
-/* PhaseLens. Rules are scoped to the DSH panel, including dark and narrow panes. */
+/* PhaseLab. Rules are scoped to the DSH panel, including dark and narrow panes. */
 .pl {
  --bg:#eef5fe; --paper:#fff; --toolbar:#fbfdff; --ink:#102d51; --text:#233f62; --sub:#506887; --quiet:#516c8f;
  --line:#d9e6f6; --line2:#bed6f7; --hover:#8cb8f6; --soft:#f3f7fd; --lighter:#f8fbff;
@@ -98,7 +98,12 @@
 .pl .pl-dot.gold{background:var(--neg)}
 .pl .pl-bar{height:70px;flex:none;display:flex;align-items:center;justify-content:space-between;background:var(--toolbar);padding:0 var(--outer);gap:16px;border-bottom:1px solid var(--line);box-shadow:0 3px 14px #316cb109;position:relative;z-index:6}
 .pl .pl-brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:18px;font-weight:750;line-height:1.2;letter-spacing:.01em;text-align:left;white-space:nowrap}
-.pl .pl-brand small{display:block;font-size:10px;letter-spacing:.16em;color:var(--accent);font-weight:650;line-height:1.4;margin-top:2px}
+.pl .pl-wordmark{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 9px}
+.pl .pl-english{font-size:14px;line-height:1.2;color:var(--accent);letter-spacing:.02em;font-weight:680}
+.pl .pl-brand small{grid-column:1/-1;font-size:11.5px;letter-spacing:.02em;color:var(--sub);font-weight:500;line-height:1.3}
+.pl .pl-help-title{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.pl .pl-help-title>span{font-weight:600;font-size:12px;padding:3px 8px;background:var(--tint);color:var(--accent);border-radius:7px;letter-spacing:0}
+.pl .pl-tagline{font-weight:600;color:var(--accent);margin:0 0 12px}
 .pl .pl-brand img{width:39px;height:39px;box-shadow:0 3px 10px #1859ca25;border-radius:11px}
 .pl .pl-bar nav{display:flex;align-items:center;height:100%;gap:clamp(3px,.7cqw,15px)}
 .pl .pl-bar nav button{display:flex;align-items:center;justify-content:center;color:var(--sub);gap:8px;white-space:nowrap;border:1px solid transparent;border-radius:11px;line-height:1.3;padding:11px 15px;font-weight:600}

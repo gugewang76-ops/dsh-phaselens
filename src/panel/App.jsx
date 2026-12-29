@@ -1,3 +1,4 @@
+import {zh,en,name,subtitle} from '../brand.js'
 import React,{useState,useRef,useCallback,useEffect} from 'react'
 import {Microscope,ChartNoAxesCombined,BookOpen,Moon,Sun,CircleHelp,AlertCircle,LoaderCircle,CheckCircle2,History,Trash2,ArrowRight,Orbit} from 'lucide-react'
 import logo from '../../assets/icon.svg'
@@ -221,7 +222,7 @@ export function App({session,io,compose}){
   const close=()=>pop(null)
   return <Context.Provider value={api}><div className="pl" data-theme={theme}>
     <style>{skin}</style>
-    <header className="pl-bar"><button className="pl-brand" onClick={()=>go('protein')} title="凝聚镜 · 蛋白分析"><img src={logo} alt=""/><span>凝聚镜<small>PHASELENS</small></span></button>
+    <header className="pl-bar"><button className="pl-brand" onClick={()=>go('protein')} title={subtitle+' · 返回蛋白分析'}><img src={logo} alt=""/><span className="pl-wordmark"><span>{zh}</span><span lang="en" className="pl-english">{en}</span><small>{subtitle}</small></span></button>
       <nav aria-label="主视图">{tabs.map(([id,title,Icon])=><button key={id} aria-current={page===id?'page':undefined} className={page===id?'active':''} onClick={()=>go(id)}>
         <Icon size={17}/><span>{title}</span>{id==='batch'&&state.batch.length>0&&<b>{state.batch.length}</b>}</button>)}</nav>
       <div className="pl-bar-actions">
@@ -249,7 +250,8 @@ export function App({session,io,compose}){
   </div></Context.Provider>
 }
 function Help({close}){
-  return <Modal title="如何使用凝聚镜" icon={CircleHelp} close={close} footer={<Btn kind="primary" onClick={close}>开始探索</Btn>}>
+  return <Modal title={<span className="pl-help-title">{name}<span>使用帮助</span></span>} icon={CircleHelp} close={close} footer={<Btn kind="primary" onClick={close}>开始探索</Btn>}>
+    <p className="pl-tagline">{subtitle}</p>
     <div className="pl-steps">{[
       ['选择蛋白','用基因、别名或 UniProt 编号搜索，核对物种。输入序列支持多条 FASTA。首次打开显示人源 G3BP1 的本地分析。'],
       ['读懂轨道','沿图移动查看每个位点，拖选可统计区间并放大。也可以在图上按方向键和 Shift，或输入起止位置。'],

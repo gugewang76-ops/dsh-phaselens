@@ -164,7 +164,7 @@ function ImportLine({p,close,apply,current}){
       const f=e.target.files[0];if(!f)return
       if(f.size>6e6)return fail('文件超过 6 MB。')
       try{set(await f.text());fail('')}catch{fail('无法读取文件。')}
-    }}/><button className="pl-link" onClick={()=>saveText('curve-template.tsv','position\tAA\tscore\n'+[...p.seq].map((aa,i)=>(i+1)+'\t'+aa+'\t').join('\n'))}>下载此序列模板</button></div>
+    }}/><button className="pl-link" onClick={()=>saveText('PhaseLab-curve-template.tsv','position\tAA\tscore\n'+[...p.seq].map((aa,i)=>(i+1)+'\t'+aa+'\t').join('\n'))}>下载此序列模板</button></div>
     {error&&<Alert kind="error">{error}</Alert>}
   </Modal>
 }

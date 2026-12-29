@@ -1,10 +1,12 @@
-# 验收、复现与维护
+# 相分离实验室 · PhaseLab · 验收与维护
 
 [DSH 插件市场、自定义目录、公开下载和 Windows 内存验收](RELEASE-QA.md) · [安装指南](../README.md#安装)
 
-## 已检查范围
+## 检查范围与历史基线
 
-日常运行无需开发依赖。开发和回归验证使用 Node 24.22.3。Windows 使用 DSH Desktop 0.3.0-rc.5 的内置 CLI 与本机回环 Web 服务，通过无头 Edge 执行真实页面交互。Linux 验证 0.3.0-rc.5，并以 0.3.0-rc.3 做基础安装和侧栏检查。未测试所有版本、浏览器、远程主机或 macOS。自动化驱动的是 DSH 实际网页界面，没有覆盖桌面原生窗口的所有菜单。
+下表涵盖历次测试。0.2.0 的实际执行记录见[新版验收](RELEASE-QA.md)，未重新运行的上游全库实验请按 0.1.1 归档解读。
+
+日常运行无需开发依赖。开发和回归验证使用 Node 24.22.3。Windows 使用 DSH Desktop 0.3.0-rc.5 和 0.4.0-rc.1 的内置 CLI 与本机回环 Web 服务，通过无头 Edge 执行真实页面交互。Linux 验证 0.3.0-rc.5 和 0.4.0-rc.1，并以 0.3.0-rc.3 做基础安装和侧栏检查。未测试所有版本、浏览器、远程主机或 macOS。自动化驱动的是 DSH 实际网页界面，没有覆盖桌面原生窗口的所有菜单。
 
 | 核查项目 | 方法和判定 |
 |---|---|
@@ -19,6 +21,10 @@
 | DSH | 使用独立 HOME、DSH_HOME 和临时配置。在侧栏打开、创建草稿，核对技能和四项工具往返，移除后核对配置恢复。对话由本机确定性测试服务回答，验证工具调用协议，不评价大模型生成效果 |
 | 外查 | 真实请求公开的 MLOsMetaDB、UniProtKB、PhaSePro、MobiDB、DisProt、AlphaFold DB、InterPro 和 Europe PMC，另做错误响应回放。服务实时内容可变 |
 | 打包 | 校验 npm 包允许文件列表、压缩块、图标、第三方声明、离线页面数据和仓库链接。比对 SHA-256 后再分发 |
+
+## 名称及更新的专项检查
+
+`node scripts/brand-check.mjs` 在 320–1600 像素范围检查 40 种宽度的两种主题。验证页面标题、图标、完整副标题、按钮重叠和溢出、帮助窗口、版本与键盘返回。兼容范围沿用包内的 `>=0.3.0-rc.3 <0.4.0`。DSH 宿主校验时包含预发行版，因此 0.4.0-rc.1 在此范围内。本次未验证 0.4.0 正式版。
 
 ## 快速验证
 
@@ -37,6 +43,7 @@ npm run ui -- stress
 npm run ui -- mobile
 npm run ui -- fallback
 npm run accessibility
+node scripts/brand-check.mjs
 npm pack --ignore-scripts --pack-destination build
 npm run check-release
 ```
@@ -58,22 +65,22 @@ npm run check-release
 - `node scripts/ui.mjs benchmark` 测量界面从点击到结果更新后的第一帧。每次清空会话，切换至 FUS，另以已缓存 1 条的 16 条示例测量批量耗时。内存数据须与测量范围一起阅读。
 - `node scripts/profile.mjs` 记录加载、图谱出现和绘制等待。服务器新启动的无头 Chrome 偶有首帧延迟。一次图谱约 0.94 秒进入页面，等完两帧却用了约 30.6 秒。独立对照中，仅单行文字的页面同样观察到约 2–11.7 秒首帧等待。Windows Edge 测试未复现此长延迟。无法保证任意虚拟机或无头环境下的显示速度。
 
-## 0.1.1 的复测流程
+## 0.2.0 的复测流程
 
 ### 先检查发布结果
 
-运行 `node scripts/check-reports.mjs` 可在无须联网的情况下核对归档报告之间的一致性。把已下载的 dsh-phaselens-0.1.1.tgz 与 PhaseLens.html 放在 build 中时，可加 `--artifacts` 检查 SHA-256。下面是重新运行测试的步骤。
+`npm test` 核对显示名称、图标、技能、服务工具标识和下载文件前缀。`npm run check-release` 对比 0.2.0 安装包和当前目录。要复查 0.1.1 历史记录，可另行运行 `node scripts/check-reports.mjs`，其 `--artifacts` 选项专用于旧版发布文件。
 
 1. 运行 `node scripts/verify-tools.mjs` 逐条检查离线查询、GO 正负关系、适用性、区段、分位计数和 PSAP 对应关系。程序会读取构建的 lib/server.js。可指定 PL_CHECK_PACKAGE 为已核对 SHA-256 且解压完成的可信发布包根目录。PL_PRIOR_RESULTS 可指向同版本参考集计算得到的 pop.json，额外比对 37,608 行全长和区段结果。
 2. 运行 `node scripts/freeze-reviews.mjs research/qa/win32-011-kernel-residues.json`，确认已知的边界差异提示和独立 Windows 数值结果一致。脚本在默认模式下只比对，不修改数据。仅在重建显示用的 data/windows.json 时才加 `--write`。此文件不参与推理。
-3. 在临时配置执行 `npm run host -- upgrade` 前，把 v0.1.0 和 v0.1.1 的原始 tgz 放入 build 文件夹。脚本校验旧版 SHA-256，分别安装、核对版本、检查 Lhx3 的 50.8% 分档和 STX3 提示，再移除。
+3. 在临时配置执行 `npm run host -- upgrade` 前，将原版 v0.1.1 的 tgz 和待验收的 0.2.0 安装包放到 build 目录，保留带版本的文件名。设置 `PL_FROM_VERSION=0.1.0` 并放入 v0.1.0 安装包可复核跨版本更新。脚本校验历史包 SHA-256，先装旧版，再在相同配置下更新。核对唯一配置、标题、帮助和版本，检查 G3BP1、Lhx3 的 50.8% 分档及 STX3 提示，再移除。
 4. 需要验证作者索引时，在已同步索引的主分支运行 `npm run host -- market`。在确认仓库和完整的固定提交与本地已审阅的 index.json 一致后，才会在独立配置中继续安装。此项会访问公开索引与 GitHub。用发行 URL 安装和对话工具回环测试的命令见下文。
 5. 内存测量仅用于 Windows 上的独立测试。把 PL_PYTHON 指向安装了 psutil 的 Python 完整路径，逐轮设置不同的 PL_LABEL。运行 `npm run host -- resources`。核对宿主父子关系后，汇总本轮 Edge 和 DSH 进程树专用字节数。输出中的四个值依次是最小值、中位数、最大值和末次采样值。
 6. Windows 可以为这一轮进程设置 PL_NO_GIT=1，测试脚本会收窄独立主机的 PATH 并用 where.exe 确认找不到 git。运行 `npm run host -- smoke "包所在的完整路径.tgz"` 或把路径替换为下面的 tgz 网址。此模式只验证无工作区的侧栏，不创建对话。作者索引按 Git 提交安装。测试结束后删除当前测试会话里的 PL_NO_GIT 设置即可。
 7. 如已持有可信的实验小鼠之家 0.2.0 包，将 PL_COMPANION 指向它的本机绝对路径，在两个独立会话分别设置 PL_SECOND=0 和 1 并运行 `npm run host -- coexist`。脚本仅接受 SHA-256 为 `ddc5a3bce139b1d2430e844cedde7aa38b5603167321955b3fbfeeca0d9cb8c5` 的版本。检查两种加载顺序、切换、视图保留和分别卸载。插件本身不依赖该包。
 
 ```powershell
-npm run host -- review https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz
+npm run host -- review https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.2.0/dsh-phaselens-0.2.0.tgz
 ```
 
 ### 复算原程序

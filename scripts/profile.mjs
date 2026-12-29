@@ -28,7 +28,7 @@ try{
      }).observe(document,{childList:true,subtree:true,characterData:true})
    })
    const started=Date.now()
-   await page.goto(pathToFileURL(resolve('build/PhaseLens.html')).href,{waitUntil:'domcontentloaded'})
+   await page.goto(pathToFileURL(resolve('build/PhaseLab.html')).href,{waitUntil:'domcontentloaded'})
    await page.locator('.pl-graph').waitFor({timeout:60000})
    const graphFound=Date.now()-started
    const t=await page.evaluate(async()=>{

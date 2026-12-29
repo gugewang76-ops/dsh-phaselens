@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 export async function exercise({isHost,nav,seen,search,click,el,frame,page,hidden,root,picture,record,external}){
  assert(isHost)
  await nav('数据与方法')
- await seen('PhaseLens 0.1.1')
+ await seen('PhaseLab 0.2.0')
  await nav('蛋白分析')
  await search('P35637','FUS')
  await click('切换深色')
@@ -17,7 +17,7 @@ export async function exercise({isHost,nav,seen,search,click,el,frame,page,hidde
   await picture('mouse-'+w)
   const b=await page.locator('body').innerText()
   assert(b.includes('品系'))
-  await page.getByText(/^(凝聚镜|PhaseLens · 凝聚镜)$/).first().click()
+  await page.getByText(/^(相分离实验室|PhaseLab)$/).first().click()
   await el('.pl-graph').waitFor()
   await hidden(el('.pl-toast.progress'))
   await picture('back-'+w)

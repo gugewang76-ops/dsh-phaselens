@@ -39,6 +39,7 @@ export async function exercise({page,btn,click,el,label,nav,seen,hidden,save,dia
  await click('移除 local-1')
  assert.equal(await table.locator('tr').count(),6)
  const csv=await save(()=>click('导出 CSV'),{match:/batch.csv$/})
+ assert(csv.includes('PhaseLab 0.2.0 / metapredict'))
  assert(!csv.includes('ACDEFG')&&!csv.includes('local-1')&&csv.includes('local-2'))
  await click('清空');await click('清空列表',dialog)
  // Only a built-in, sequence-version-matched row can carry the side-by-side review.

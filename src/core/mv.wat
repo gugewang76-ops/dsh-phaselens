@@ -1,4 +1,4 @@
-;; PhaseLens · blocked matrix-vector accumulation, 8 outputs per block.
+;; PhaseLab · blocked matrix-vector accumulation, 8 outputs per block.
 ;; This module is data-only except for the arithmetic loop; it imports no functions.
 (module
  (memory (export "memory") 8 8)

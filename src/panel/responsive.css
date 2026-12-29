@@ -1,4 +1,7 @@
 @container phaselens (max-width:1120px){
+ .pl .pl-wordmark{grid-template-columns:1fr;gap:2px}
+ .pl .pl-english{font-size:11px;letter-spacing:.07em}
+ .pl .pl-brand small{display:none}
  .pl .pl-inner{--gap:14px;--pad:18px}
  .pl .pl-bar nav button{font-size:13px;gap:6px;padding:10px 12px}
  .pl .pl-workbench{grid-template-columns:minmax(0,1fr) 280px}
@@ -20,7 +23,7 @@
  .pl .pl-bar nav{gap:0}
  .pl .pl-bar nav button{padding:9px;gap:5px}
  .pl .pl-brand{font-size:16px;gap:8px}
- .pl .pl-brand small{font-size:9px}
+ .pl .pl-english{font-size:10.5px}
  .pl .pl-brand img{width:34px;height:34px}
  .pl .pl-inner{padding-top:17px;--pad:16px}
  .pl .pl-workbench{grid-template-columns:1fr}
@@ -128,6 +131,13 @@
  .pl .pl-selected-batch .pl-data-pair{grid-template-columns:1fr 1fr}
  .pl .pl-filter-line{padding:9px}
  .pl .pl-drop .pl-small{font-size:10px}
+}
+@container phaselens (max-width:455px){
+ .pl .pl-help-title>span{display:none}
+ .pl .pl-help-title{font-size:15px}
+}
+@container phaselens (max-width:355px){
+ .pl .pl-modal-top h2:has(.pl-help-title)>svg{display:none}
 }
 @container phaselens (max-width:400px){
  .pl .pl-bar{padding-inline:9px}

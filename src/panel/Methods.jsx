@@ -1,3 +1,4 @@
+import {subtitle,release,version} from '../brand.js'
 import {boundaryTotals} from '../core/review.js'
 import React from 'react'
 import {ShieldCheck,ChartSpline,Database,BookOpen,Search,Layers} from 'lucide-react'
@@ -11,7 +12,7 @@ export function Methods(){
   const rows=cards.filter(c=>(group==='all'||(group==='online'?c.mode.includes('在线'):group===c.mode))&&[c.name,c.area,c.note,c.permission,c.api,c.download].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
   const n= catalog.rows.filter(r=>r.role).length
   return <>
-    <Header icon={BookOpen} title="数据与方法" sub="核对版本、覆盖范围、使用许可和引用来源。"><span className="pl-tag">PhaseLens 0.1.1</span></Header>
+    <Header icon={BookOpen} title="数据与方法" sub={subtitle}><span className="pl-tag">{release}</span></Header>
     <section className="pl-resource-stats">
       {[
         [Database,'审阅蛋白',num(catalog.rows.length),'UniProtKB 2026_04 · 人和小鼠'],
@@ -36,7 +37,7 @@ export function Methods(){
         <p>分析面板只在本地浏览器计算输入序列，默认读取插件包。未把自定义 FASTA 标题当作公开编号。最近分析仅位于当前会话内，可从右上角清空。</p>
         <p>{io.online?'点击联网查询时，DSH 所在主机会向所列来源发送公开编号或筛选项。使用远程 DSH 时，主机可以看到请求的公共资源。讨论草稿发出后才会交给对话模型。':'当前是离线试用页，不含 DSH 对话和联网检索。外部链接由浏览器另行打开。'}</p>
         <p>数据从 <Ext href="https://www.uniprot.org/help/license">UniProtKB</Ext> 和 <Ext href="https://doi.org/10.5281/zenodo.21844811">Gene Ontology</Ext> 选取、规范化及关联。遵循 <Ext href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Ext>。角色依据 <Ext href="https://github.com/PPMC-lab/llps-datasets">PPMC-lab</Ext> 的 MIT 数据集。请保留归属和版本。</p>
-        <p className="pl-inline wrap"><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.1/METHODS.md">方法细节</Ext><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.1/SOURCES.md">引用清单</Ext><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.1/NOTICES.md">许可声明</Ext><Ext href="https://github.com/gugewang76-ops/dsh-phaselens/blob/v0.1.1/PRIVACY.md">数据流向</Ext></p>
+        <p className="pl-inline wrap"><Ext href={'https://github.com/gugewang76-ops/dsh-phaselens/blob/v'+version+'/METHODS.md'}>方法细节</Ext><Ext href={'https://github.com/gugewang76-ops/dsh-phaselens/blob/v'+version+'/SOURCES.md'}>引用清单</Ext><Ext href={'https://github.com/gugewang76-ops/dsh-phaselens/blob/v'+version+'/NOTICES.md'}>许可声明</Ext><Ext href={'https://github.com/gugewang76-ops/dsh-phaselens/blob/v'+version+'/PRIVACY.md'}>数据流向</Ext></p>
         <p className="pl-small">仅用于研究参考。数据库标注的角色可能因实验体系而异。定位、共同出现或体外液滴都不能单独确认体内驱动作用。</p>
       </section>
     </div>

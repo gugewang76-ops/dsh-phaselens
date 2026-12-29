@@ -1,13 +1,13 @@
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {definitions,localRoute,onlineRoute} from './lib/server.js?phaselens=0.1.1'
+import {definitions,localRoute,onlineRoute} from './lib/server.js?phaselens=0.2.0'
 export const name='phaselens'
 export const inject=['tools','skills']
 export function apply(ctx){
   const location=new URL('./skills/phaselens/SKILL.md',import.meta.url)
   const src=readFileSync(location,'utf8').replaceAll('\r\n','\n')
   const skill=/^---\nname: phaselens\ndescription: (.+)\n---\n([\s\S]*)$/.exec(src)
-  if(!skill)throw Error('Invalid PhaseLens skill')
+  if(!skill)throw Error('Invalid PhaseLab skill')
   const provider='dsh-phaselens'
   const info={name,provider,description:skill[1],source:'bundled',invocation:{userInvocable:true,modelInvocable:true},
     resourceBase:{kind:'directory',path:fileURLToPath(new URL('.',location)).replaceAll('\\','/')}}
@@ -18,7 +18,7 @@ export function apply(ctx){
   }))
   for(const t of definitions)ctx.tools.register(t)
   ctx.inject?.(['connection'],c=>{
-    c.effect(()=>c.connection.fetch.register(localRoute()),'PhaseLens local resources')
-    c.effect(()=>c.connection.fetch.register(onlineRoute()),'PhaseLens reference lookups')
+    c.effect(()=>c.connection.fetch.register(localRoute()),'PhaseLab local resources')
+    c.effect(()=>c.connection.fetch.register(onlineRoute()),'PhaseLab reference lookups')
   })
 }

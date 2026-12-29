@@ -6,7 +6,7 @@ import workerText from 'phaselens:worker'
 
 function fail(status){
   if(status===401||status===403)return '请重新连接你的 DSH 会话。'
-  if(status===404)return '尚未连接到凝聚镜的本地服务，请完全退出 DSH 并重新打开。'
+  if(status===404)return '尚未连接到相分离实验室的本地服务，请完全退出 DSH 并重新打开。'
   if(status===429)return '查询频率较高，请稍后再试。'
   if(status===400||status===415)return '查询参数未通过核验。'
   return '服务未能响应，请检查插件安装和连接。'
@@ -67,7 +67,7 @@ function runner(getFiles){
     if(closed)throw new DOMException('已取消','AbortError')
     try{
       const url=URL.createObjectURL(new Blob([workerText],{type:'text/javascript'}))
-      try{worker=new Worker(url,{name:'PhaseLens · protein analysis'})}finally{URL.revokeObjectURL(url)}
+      try{worker=new Worker(url,{name:'PhaseLab · protein analysis'})}finally{URL.revokeObjectURL(url)}
       worker.onmessage=({data})=>{
         const j=waits.get(data.id)
         if(!j)return

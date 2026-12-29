@@ -115,5 +115,5 @@ export function sourceFor(mark){
   if(e.includes('ECO:0000256')||e.includes('ECO:0000255'))return '模型或规则'
   return mark.source||'来源注释'
 }
-export const version='0.1.1'
+export {version} from '../brand.js'
 export const sourceNote='UniProtKB 2026_04（CC BY 4.0） · GO 2026-08-05（CC BY 4.0） · PPMC-lab 94728fa（MIT）'

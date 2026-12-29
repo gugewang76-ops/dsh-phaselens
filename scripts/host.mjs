@@ -27,7 +27,7 @@ const desktop=orig.PL_DSH_DESKTOP
 const program=desktop||process.execPath
 const prefix=desktop?['--expose-internals',cli]:[cli]
 if(desktop)env.ELECTRON_RUN_AS_NODE='1'
-const ver='0.1.1',file='dsh-phaselens-'+ver+'.tgz'
+const ver='0.2.0',file='dsh-phaselens-'+ver+'.tgz'
 const target=process.argv[2]||'smoke'
 const publicFile='https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v'+ver+'/'+file
 const src=process.argv[3]===publicFile?publicFile:resolve(process.argv[3]||join('build',file))
@@ -79,12 +79,15 @@ try{
  if(companion&&orig.PL_SECOND!=='1')await addCompanion()
  if(target!=='market'){
    if(target==='upgrade'){
-     const first=resolve('build','dsh-phaselens-0.1.0.tgz')
-     assert.equal(createHash('sha256').update(await readFile(first)).digest('hex'),'49f5c6fd7078d307a41f5889b9b642ff22fbf822471312a99436cb3d1e410831')
+     const legacy=orig.PL_FROM_VERSION??'0.1.1'
+     const digest={'0.1.0':'49f5c6fd7078d307a41f5889b9b642ff22fbf822471312a99436cb3d1e410831','0.1.1':'abfe3fe6e2381cb01c39cf4718a927e5a7c3bda948ddb5e9c5eadbb54d0ead22'}
+     assert(Object.hasOwn(digest,legacy))
+     const first=resolve('build','dsh-phaselens-'+legacy+'.tgz')
+     assert.equal(createHash('sha256').update(await readFile(first)).digest('hex'),digest[legacy])
      await runCLI('plugin','--profile',profile,'add',first)
      assert((await runCLI('--profile',profile,'--dump-config')).includes('# == dsh-phaselens'))
      added=true
-     console.log('PASS 0.1.0 installed, checking update to '+ver)
+     console.log('PASS '+legacy+' installed, checking update to '+ver)
    }
    const started=Date.now()
    await runCLI('plugin','--profile',profile,'add',src)

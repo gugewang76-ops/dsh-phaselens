@@ -7,7 +7,7 @@ await mkdir(resolve(w,'reports'),{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true})
 const axe=await readFile(resolve(process.env.LINT_HOME||'.','node_modules/axe-core/axe.min.js'),'utf8')
 const page=await browser.newPage({viewport:{width:1280,height:920},locale:'zh-CN'})
-const url=pathToFileURL(resolve('build/PhaseLens.html')).href
+const url=pathToFileURL(resolve('build/PhaseLab.html')).href
 const all=[]
 async function audit(tag){
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))

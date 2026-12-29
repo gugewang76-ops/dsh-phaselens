@@ -1,9 +1,10 @@
+import {release} from '../brand.js'
 import {windowsComparison,positions} from '../core/review.js'
 import {ROLE,sourceNote,taxText,evidenceName} from '../core/library.js'
 import {contextFor} from '../core/population.js'
 import {spanLength} from '../core/sequences.js'
 const safeName=s=>String(s).replace(/[^A-Za-z0-9_一-龥.-]+/g,'-').slice(0,65)||'protein'
-export const filePrefix=p=>'PhaseLens-'+safeName(p.source==='input'?p.gene:p.id)
+export const filePrefix=p=>'PhaseLab-'+safeName(p.source==='input'?p.gene:p.id)
 export function download(name,blob){
   const blobURL=URL.createObjectURL(blob)
   const a=document.createElement('a')
@@ -31,7 +32,7 @@ export function makeSummary({p,d,spec,spans,records,selection,live},catalog){
   const contact=p.source==='input'?['自定义序列，未关联公开数据库。']:[
     'UniProtKB · ['+p.id+'](https://www.uniprot.org/uniprotkb/'+p.id+'/entry) · '+(p.source==='catalog'?'2026_04':'按需在线读取')+' · 序列版本 '+(p.version||'未提供')+' · '+taxText(p.tax),
     '',cleanMarkdown(p.title)]
-  const lines=['# '+cleanMarkdown(p.gene)+' · 凝聚镜 PhaseLens','',...contact,'','长度 '+p.n+' aa。坐标从 1 起算，包含起止残基。'+(selection?'当前选区 '+selection.join('–')+'。':''),'']
+  const lines=['# '+cleanMarkdown(p.gene)+' · 相分离实验室 · PhaseLab','',...contact,'','长度 '+p.n+' aa。坐标从 1 起算，包含起止残基。'+(selection?'当前选区 '+selection.join('–')+'。':''),'']
   if(d){
     lines.push('## 本地计算','',
       '- metapredict V3 平均无序分数 '+fix(d.summary.mean)+'，分数 ≥ 0.5 占 '+fix(d.summary.fraction*100,2)+'%。',
@@ -62,7 +63,7 @@ export function makeSummary({p,d,spec,spans,records,selection,live},catalog){
   }
   if(records.length)lines.push('## 参考文献编号','','来源可能涉及不同蛋白功能。按 PMID 去重，非独立实验计数。','',...records.map(x=>'- [PMID '+x.id+'](https://pubmed.ncbi.nlm.nih.gov/'+x.id+'/) · '+x.from.join('、')),'')
   lines.push('## 方法与来源','','无序和相分离预测仅供研究。模型分数不表示细胞内发生概率。定位、客户角色与驱动证据需分别评估。','',
-    '计算版本　PhaseLens 0.1.1，metapredict 3.1.1，catGRANULE 2.0 11f69a4，PSAP d44b551。','',
+    '计算版本　'+release+'，metapredict 3.1.1，catGRANULE 2.0 11f69a4，PSAP d44b551。','',
     sourceNote,'','[UniProt](https://www.uniprot.org/) · [GO 版本](https://doi.org/10.5281/zenodo.21844811) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [LLPS 整理集](https://doi.org/10.5281/zenodo.15118996)',
     '','[metapredict](https://github.com/idptools/metapredict) · [catGRANULE 2.0](https://doi.org/10.1186/s13059-025-03497-7) · [PSAP](https://github.com/vanheeringen-lab/psap)','','导出于 '+new Date().toISOString())
   return lines.join('\n')+'\n'

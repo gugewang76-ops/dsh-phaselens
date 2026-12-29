@@ -1,7 +1,7 @@
 import {chromium} from 'playwright-core'
 import {pathToFileURL} from 'node:url'
 import {resolve} from 'node:path'
-const file=pathToFileURL(resolve('build/PhaseLens.html')).href,w=process.env.W||'.work'
+const file=pathToFileURL(resolve('build/PhaseLab.html')).href,w=process.env.W||'.work'
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true})
 const page=await browser.newPage({viewport:{width:1360,height:938}})
 page.on('pageerror',e=>console.log('error',e.message.slice(0,500),e.stack?.slice(0,490)))

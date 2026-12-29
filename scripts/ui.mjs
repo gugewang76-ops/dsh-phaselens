@@ -8,7 +8,7 @@ const dest=resolve(process.env.W||'build')
 const target=process.argv[2]||'full'
 if(!['coexist','upgrade','census','resources','market','full','visual','fallback','mobile','smoke','stress','host','remote','review','benchmark','quick','failure','parity'].includes(target))throw Error('Invalid UI suite')
 const prefix=process.env.PL_LABEL||(isHost?'host':'file')+'-'+target
-const origin=isHost?(await readFile(join(run,'dsh.log'),'utf8')).match(/http:\/\/127\.0\.0\.1:\d+\/\?token=[a-zA-Z0-9._~%+-]+/)[0]:pathToFileURL(resolve('build/PhaseLens.html')).href
+const origin=isHost?(await readFile(join(run,'dsh.log'),'utf8')).match(/http:\/\/127\.0\.0\.1:\d+\/\?token=[a-zA-Z0-9._~%+-]+/)[0]:pathToFileURL(resolve('build/PhaseLab.html')).href
 const sanitize=v=>String(v).replace(/token=[^\s&#]+/gi,'token=[redacted]').replace(/file:\/\/\/[^:\s]+/gi,'local')
 const external=[],calls=[],failures=[],workers=[],warnings=[],logs=[]
 const record=(...args)=>{logs.push(args);console.log(...args)}
@@ -54,6 +54,7 @@ const picture=async(name,{move=true}={})=>{
 const save=async(action,{binary=false,match,copy}={})=>{
   const [d]=await Promise.all([page.waitForEvent('download',{timeout:12000}),action()])
   const f=d.suggestedFilename()
+  assert(f.startsWith('PhaseLab-'),f)
   if(match)assert.match(f,match)
   if(copy)await d.saveAs(join(dest,'shots',prefix+'-'+copy))
   const bytes=await readFile(await d.path())
@@ -102,7 +103,7 @@ async function onboard(){
    await env.probe.end('baseline')
    await env.probe.begin()
  }
- await page.getByText(/^(凝聚镜|PhaseLens · 凝聚镜)$/).first().click()
+ await page.getByText(/^(相分离实验室|PhaseLab)$/).first().click()
 }
 try{
  if(target==='census')await page.addInitScript((await import('./qa/census.mjs')).observe)
@@ -138,8 +139,16 @@ try{
  if(['coexist','census','stress','benchmark','failure','parity'].includes(target))await exercise(target)
  if(['host','remote','review'].includes(target))await exercise('connected')
  if(target==='upgrade'){
+    assert.equal(await page.locator('.pl .pl-wordmark>span').first().innerText(),'相分离实验室')
+    assert.equal(await page.locator('.pl .pl-english').innerText(),'PhaseLab')
+    assert.equal(await page.locator('.pl h1').innerText(),'G3BP1')
+    assert.equal(await el('.pl-metric.purple strong').innerText(),'0.900')
+    await click('使用帮助')
+    await seen('蛋白质无序区与生物分子相分离分析平台',dialog)
+    await page.keyboard.press('Escape')
+    await hidden(dialog)
     await nav('数据与方法')
-    await seen('PhaseLens 0.1.1')
+    await seen('PhaseLab 0.2.0')
     await picture('version')
     await nav('蛋白分析')
     await search('P50481','Lhx3')
@@ -147,7 +156,7 @@ try{
     await search('Q13277','STX3')
     await el('.pl-review summary').click()
     await seen('1–20',el('.pl-review'))
-    record('PASS update from 0.1.0 to 0.1.1, Lhx3, STX3')
+    record('PASS upgrade to 0.2.0, Lhx3, STX3')
  }
  if(target==='market')await exercise('discovery')
  if(target==='resources')await exercise('resources')

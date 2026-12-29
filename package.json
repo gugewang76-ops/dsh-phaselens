@@ -1,8 +1,8 @@
 {
   "name": "dsh-phaselens",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
-  "description": "凝聚镜 · PhaseLens | Protein disorder and LLPS prediction, condensate atlases, evidence and batch comparisons in DeepSeek Harness.",
+  "description": "相分离实验室 · PhaseLab | 蛋白质无序区与生物分子相分离分析平台。Local IDR and LLPS prediction, condensate evidence and batch comparisons for DeepSeek Harness.",
   "license": "SEE LICENSE IN LICENSE.md",
   "keywords": [
     "dsh-plugin",
@@ -17,13 +17,19 @@
     "无膜细胞器",
     "蛋白质",
     "固有无序区",
-    "凝聚镜",
+    "相分离实验室",
     "PSAP",
     "phase-separation",
     "condensates",
-    "PhaseLens",
+    "PhaseLab",
     "无序蛋白",
-    "生物信息学"
+    "生物信息学",
+    "无序区",
+    "生物分子相分离",
+    "液液相分离",
+    "凝聚体",
+    "FASTA",
+    "MLOsMetaDB"
   ],
   "main": "./index.js",
   "exports": {

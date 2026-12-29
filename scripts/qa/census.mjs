@@ -14,7 +14,7 @@ export function observe(){
  window.Worker=class extends Original{
    constructor(...args){
      super(...args)
-     if(args[1]?.name!=='PhaseLens · protein analysis')return
+     if(args[1]?.name!=='PhaseLab · protein analysis')return
      this.sent=new Map()
      this.addEventListener('message',({data})=>{
        const sent=this.sent.get(data.id)
@@ -91,7 +91,7 @@ export async function exercise({page,el,click,btn,nav,hidden,dialog,save,record,
  assert.equal(expected.size,37608)
  const limit=Number(process.env.PL_CENSUS_BLOCKS||295)
  assert(Number.isInteger(limit)&&limit>0&&limit<=295)
- const summary={version:'0.1.1',surface:engine?'Node':'browser',blocks:limit,batches:0,rows:0,residues:0,csvRows:0,activeMs:0,
+ const summary={version:'0.2.0',surface:engine?'Node':'browser',blocks:limit,batches:0,rows:0,residues:0,csvRows:0,activeMs:0,
    taxa:{9606:init(),10090:init()},boundaries:[],globals:[],localRequests:0,external:0}
  const seen=createHash('sha256'),output=join(dest,'reports',prefix+'-residues.json')
  const time=Date.now(),before=calls.length
@@ -154,7 +154,7 @@ export async function exercise({page,el,click,btn,nav,hidden,dialog,save,record,
        assert.equal(fields[8],r.domains[0].map(([a,b])=>(a+1)+'-'+b).join('|'))
        assert.equal(+fields[9],r.score)
        assert.equal(fields[10],'');assert.equal(fields[11],'')
-       assert(fields[18].startsWith('PhaseLens '+summary.version+' / '))
+       assert(fields[18].startsWith('PhaseLab '+summary.version+' / '))
        assert.equal(fields[19],'User input')
        assert.equal(fields.length,21);assert.equal(fields[20],'')
        summary.csvRows++

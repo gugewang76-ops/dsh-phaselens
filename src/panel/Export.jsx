@@ -28,7 +28,7 @@ export function ExportDialog({data,close}){
       if(tracks.custom&&custom)extra.push('导入 · '+custom.name)
       if(kind==='summary')saveText(name+'.md',makeSummary(data,catalog))
       if(['svg','png'].includes(kind)){
-        const title=nameOf(p)+'  |  '+textRange(view)+' aa  ·  PhaseLens'
+        const title=nameOf(p)+'  |  '+textRange(view)+' aa  ·  PhaseLab'
         const sub=describeSpec(spec)+' · '+(tracks.v2?'V2 对照 · ':'')+(tracks.cat?'catGRANULE 2.0 序列模型':'')
         const trail=(p.source==='input'?'自定义序列  ':'UniProtKB '+(p.source==='catalog'?'2026_04':'online')+' · CC BY 4.0  ')+extra.join(' · ')+(selection?'  |  选区 '+textRange(selection):'')+'  |  1-based inclusive'
         await saveGraphic(name+'-plot',svg,[title,sub,trail],kind==='png')
@@ -40,7 +40,7 @@ export function ExportDialog({data,close}){
         const seq=p.seq.slice(a-1,b),label=p.source==='input'?p.gene:p.id+' '+p.gene+' UniProtKB '+(p.source==='catalog'?'2026_04':'online')+' SV='+(p.version||'unknown')+' CC-BY-4.0 https://www.uniprot.org/uniprotkb/'+p.id
         saveText(name+(selection?'-'+a+'-'+b:'')+'.fasta','>'+label.replace(/[\r\n>]/g,' ')+' range='+a+'-'+b+'\n'+seq.match(/.{1,70}/g).join('\n')+'\n')
       }
-      if(kind==='draft')await compose('请用凝聚镜的本地工具分析 '+p.id+'（'+p.gene+'，Taxon '+p.tax+'）的无序区与相分离倾向，列出 GO 定位和文献。请分别说明预测、实验记录与推断的局限。')
+      if(kind==='draft')await compose('请用相分离实验室的本地工具分析 '+p.id+'（'+p.gene+'，Taxon '+p.tax+'）的无序区与相分离倾向，列出 GO 定位和文献。请分别说明预测、实验记录与推断的局限。')
       close();notice(kind==='draft'?'已打开对话草稿':'已发起文件下载')
     }catch(e){fail(e.message||'导出失败，请检查保存位置。')}
     finally{busy(false)}

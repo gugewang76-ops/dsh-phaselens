@@ -1,3 +1,4 @@
+import {release} from '../brand.js'
 import {reviewCell} from '../core/review.js'
 import React,{useRef,useState,useMemo} from 'react'
 import {ArrowUpDown,ArrowRight,ChartNoAxesCombined,ChartScatter,ClipboardPaste,Download,Trash2,Plus,Play,Square,X,TableProperties,FlaskConical,ArrowDown,ArrowUp,Check,Scan} from 'lucide-react'
@@ -19,9 +20,9 @@ function exportList(items){
   const rows=items.map(({p,result:r,error})=>[p.gene,p.source==='input'?'':p.id,p.tax||'',p.n,error||(!r?'pending':'ok'),
     format(r?.summary.idr),format(r?.summary.fraction),format(r?.summary.mean),r?.v3.spans.map(([a,b])=>(a+1)+'-'+b).join('|'),
     r?.cat.score,p.psap?.[0],p.psap?.[1],format(r?.full.ncpr),format(r?.full.fcr),format(r?.full.aromatic),format(r?.summary.low),p.role||'',p.role?p.match===1?'exact':'mismatch':'',
-    'PhaseLens 0.1.1 / metapredict 3.1.1 V3 default / catGRANULE 11f69a4',
+    release+' / metapredict 3.1.1 V3 default / catGRANULE 11f69a4',
     p.source==='input'?'User input':p.source==='catalog'?'UniProtKB 2026_04 CC BY 4.0 / PPMC-lab MIT 94728fa':'UniProtKB online CC BY 4.0',reviewCell(p,r)])
-  saveText('PhaseLens-batch.csv',csv([header,...rows]),'text/csv;charset=utf-8')
+  saveText('PhaseLab-batch.csv',csv([header,...rows]),'text/csv;charset=utf-8')
 }
 function Distribution({done,selected,choose,metric,change,range,apply,visible}){
   const {state,open,notice}=useLens()
@@ -37,7 +38,7 @@ function Distribution({done,selected,choose,metric,change,range,apply,visible}){
   const {draft,events}=useBrush(b=>{if(matches(b))apply(b);else notice('框选范围里没有散点，已保留原有显示。')})
   const pending=draft?matches(draft):0
   const exportPlot=async()=>{
-    try{await saveGraphic('PhaseLens-scatter',ref.current,['PhaseLens  ·  批量比较  /  n = '+done.length,'X  '+labelOf[metric]+'  |  Y  catGRANULE 2.0  ·  sequence',(range?'选中 '+visible.length+' 条  |  '+rangeName(labelOf[metric],range)+'  |  ':'')+'metapredict V3  ·  human / mouse / custom  ·  UniProtKB CC BY 4.0'])}
+    try{await saveGraphic('PhaseLab-scatter',ref.current,['PhaseLab  ·  批量比较  /  n = '+done.length,'X  '+labelOf[metric]+'  |  Y  catGRANULE 2.0  ·  sequence',(range?'选中 '+visible.length+' 条  |  '+rangeName(labelOf[metric],range)+'  |  ':'')+'metapredict V3  ·  human / mouse / custom  ·  UniProtKB CC BY 4.0'])}
     catch(e){notice(e.message,'warn')}
   }
   return <div className="pl-batch-top">

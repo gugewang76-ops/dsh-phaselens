@@ -71,7 +71,7 @@ export function Profiles({items,selected,choose}){
  const relative=mode==='relative'
  const save=async()=>{
    try{
-    await saveGraphic('PhaseLens-profiles-'+n,ref.current,['PhaseLens  ·  序列轨道对照  /  '+(start+1)+'–'+(start+entries.length)+' of '+items.length,
+    await saveGraphic('PhaseLab-profiles-'+n,ref.current,['PhaseLab  ·  序列轨道对照  /  '+(start+1)+'–'+(start+entries.length)+' of '+items.length,
       (relative?'相对长度 · 各自全长 100%':'统一残基标尺 · 从 N 端计数')+'  |  蓝色为 V3 分数与默认无序区，紫色为局部倾向',
       'metapredict V3  ·  catGRANULE 2.0  ·  UniProtKB CC BY 4.0  |  未作序列比对'])
    }catch(e){notice(e.message,'warn')}

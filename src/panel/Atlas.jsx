@@ -56,7 +56,7 @@ function LocalAtlas({roles=false}){
         [...new Set(ev.flatMap(x=>pmids(x.ref)))].join('|'),compareOn?which:'',roles?'':focused.code,compareOn?catalog.terms[other].code:'',
         r.referenceOnly?'PPMC-lab 94728fa length only':'UniProtKB 2026_04 CC BY 4.0','PPMC-lab 94728fa MIT',roles?'':'GO 2026-08-05 CC BY 4.0 10.5281/zenodo.21844811',r.roleLength,r.sourceLabels?.map(x=>x+'='+originByCode[x]).join('|')]
     })
-    saveText('PhaseLens-'+(roles?'LLPS':focused.code.replace(':','-'))+'-members.tsv',tsv([['UniProt','Gene','Taxon','AA','Sequence_version','Reference_class','Sequence_match','GO_matches','GO_evidence','PMID','Set','Left','Right','Sequence_source','Role_source','GO_source','Role_snapshot_length','PPMC_groups'],...data]))
+    saveText('PhaseLab-'+(roles?'LLPS':focused.code.replace(':','-'))+'-members.tsv',tsv([['UniProt','Gene','Taxon','AA','Sequence_version','Reference_class','Sequence_match','GO_matches','GO_evidence','PMID','Set','Left','Right','Sequence_source','Role_source','GO_source','Role_snapshot_length','PPMC_groups'],...data]))
     notice('已导出当前筛选的 '+num(rows.length)+' 个成员')
   }
   return <>

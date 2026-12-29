@@ -9,9 +9,10 @@ const pkg=await json('package.json')
 const tgz=process.argv[2]||'build/'+pkg.name+'-'+pkg.version+'.tgz'
 const digest=file=>createHash('sha256').update(file).digest('hex')
 assert.equal(pkg.name,'dsh-phaselens')
-assert.equal(pkg.version,'0.1.1')
+assert.equal(pkg.version,'0.2.0')
 assert.equal((await json('package-lock.json')).packages[''].version,pkg.version)
-assert((await readFile('lib/client.js','utf8')).includes('PhaseLens '+pkg.version))
+const client=await readFile('lib/client.js','utf8')
+for(const text of ['PhaseLab','相分离实验室',pkg.version,'蛋白质无序区与生物分子相分离分析平台'])assert(client.includes(text),text)
 assert(pkg.dsh?.bundle?.patch===pkg.exports['./cordis.patch.yml'])
 assert(pkg.dsh?.client?.platform==='web')
 for(const k of ['dependencies','optionalDependencies','peerDependencies','bundledDependencies'])assert(!Object.keys(pkg[k]??{}).length,k)
@@ -59,7 +60,7 @@ for(const [n,file] of ['assets/icon.png',...screenshots].entries()){
  assert.equal(data.readUInt32BE(0),0x89504e47)
  assert(data.readUInt32BE(16)>=(n?960:180)&&data.readUInt32BE(20)>=(n?640:180)&&data.length<2500000)
 }
-const html=await readFile('build/PhaseLens.html','utf8')
+const html=await readFile('build/PhaseLab.html','utf8')
 assert(html.includes("connect-src 'none'")&&html.includes('id="licenses"')&&html.includes('PPMC-lab')&&!/<script[^>]+\bsrc=/.test(html))
 const found=new Set()
 for(const [,k,data] of html.matchAll(/<script type="application\/octet-stream" id="data-([\w-]+)">([A-Za-z0-9+/=]+)<\/script>/g)){
@@ -89,4 +90,4 @@ for(const source of await json('data/sources.json')){
 }
 console.log('Checked',count,'packaged files, 301 identical embedded assets,',screenshots.length,'screens and',knownHosts.size,'reference domains')
 console.log(digest(bytes),tgz)
-console.log(digest(html),'build/PhaseLens.html')
+console.log(digest(html),'build/PhaseLab.html')
