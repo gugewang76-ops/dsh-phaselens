@@ -4,6 +4,8 @@
 
 [安装及更新方法](../README.md#从旧版升级) · [复测流程](QA.md) · [Windows 原程序基线](WINDOWS.md) · [0.1.1 归档](https://github.com/gugewang76-ops/dsh-phaselens/blob/d54fbf8582563d2961140c68cc008c6bd5bf1933/docs/RELEASE-QA.md)
 
+[市场改名后的安装与升级实测](MARKET-TITLE.md)记录了「相分离实验室 · PhaseLab」的新卡片和旧版本升级结果。下文保留 0.2.0 最初发布时的截图，当时的市场标题为 `dsh-phaselens`。
+
 ## 版本核对
 
 显示名称、帮助、技能说明、生成的报告和图片使用新名称。DSH 安装包 ID 为 `dsh-phaselens`，同一配置中只应有一次加载。安装时核对来源为 `gugewang76-ops/dsh-phaselens`。进入「数据与方法」核对 **PhaseLab 0.2.0**。

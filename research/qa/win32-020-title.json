@@ -1,0 +1,426 @@
+{
+  "web": {
+    "at": "2026-12-30T17:51:20.233Z",
+    "market": {
+      "pr": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28095",
+      "commit": "6b45b9c0e2e36038971faf4f57da5563d95eb2ab",
+      "mergedAt": "2026-12-30T16:26:20Z",
+      "index": "https://awesome-dsh-plugin.com/plugins.json",
+      "name": "相分离实验室 · PhaseLab",
+      "oneRepo": true,
+      "oneTitle": true,
+      "owner": "gugewang76-ops",
+      "url": "https://github.com/gugewang76-ops/dsh-phaselens",
+      "tarball": "https://github.com/gugewang76-ops/dsh-phaselens/releases/latest/download/dsh-phaselens.tgz",
+      "icon": "https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/v0.2.0/assets/icon.png",
+      "photos": 8,
+      "unchanged": [
+        "url",
+        "owner",
+        "page",
+        "category",
+        "tarball",
+        "install",
+        "icon",
+        "npm",
+        "added"
+      ],
+      "html": {
+        "zh": {
+          "name": "相分离实验室 · PhaseLab",
+          "title": "相分离实验室 · PhaseLab — dsh 插件 · 工具与能力",
+          "og": "相分离实验室 · PhaseLab — dsh 插件 · 工具与能力",
+          "owner": true,
+          "download": true
+        },
+        "en": {
+          "name": "相分离实验室 · PhaseLab",
+          "title": "相分离实验室 · PhaseLab — dsh plugin · Tools &amp; Capabilities",
+          "og": "相分离实验室 · PhaseLab — dsh plugin · Tools &amp; Capabilities",
+          "owner": true,
+          "download": true
+        }
+      }
+    },
+    "author": {
+      "url": "https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/main/index.json",
+      "name": "dsh-phaselens",
+      "title": {
+        "zh": "相分离实验室 · PhaseLab",
+        "en": "相分离实验室 · PhaseLab"
+      },
+      "sha256": "3c876795e71d4c86dfa98b6142a836bf77a85caeb205f991b80216b7702e5933"
+    }
+  },
+  "prior": {
+    "route": "public",
+    "version": "0.4.0-rc.1",
+    "started": "2026-12-30T02:08:15.900Z",
+    "before": {
+      "spec": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.2.0/dsh-phaselens.tgz",
+      "version": "0.2.0",
+      "market": "1.89.1"
+    },
+    "title": "dsh-phaselens",
+    "alreadyInstalled": true,
+    "upToDate": true,
+    "example": "0.900",
+    "after": {
+      "spec": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.2.0/dsh-phaselens.tgz",
+      "version": "0.2.0",
+      "market": "1.89.1"
+    },
+    "oneSidebar": true,
+    "ok": true,
+    "finished": "2026-12-30T02:08:30.323Z"
+  },
+  "active": {
+    "route": "public",
+    "version": "0.4.0-rc.2",
+    "started": "2026-12-30T17:51:33.383Z",
+    "before": {
+      "spec": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.2.0/dsh-phaselens.tgz",
+      "version": "0.2.0",
+      "market": "1.89.1"
+    },
+    "title": "相分离实验室 · PhaseLab",
+    "alreadyInstalled": true,
+    "upToDate": true,
+    "example": "0.900",
+    "after": {
+      "spec": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.2.0/dsh-phaselens.tgz",
+      "version": "0.2.0",
+      "market": "1.89.1"
+    },
+    "oneSidebar": true,
+    "ok": true,
+    "finished": "2026-12-30T17:51:49.276Z"
+  },
+  "nativeBefore": {
+    "version": "0.4.0-rc.1",
+    "started": "2026-12-30T02:04:34.114Z",
+    "before": "github:gugewang76-ops/dsh-phaselens#6a0c55807b041c1e9b2200276dd57a206bad59cd",
+    "titles": [
+      {
+        "locale": "zh-CN",
+        "title": "相分离实验室 · PhaseLab",
+        "oneSidebar": true
+      },
+      {
+        "locale": "en-US",
+        "title": "相分离实验室 · PhaseLab",
+        "oneSidebar": true
+      }
+    ],
+    "after": "github:gugewang76-ops/dsh-phaselens#6a0c55807b041c1e9b2200276dd57a206bad59cd",
+    "ok": true,
+    "finished": "2026-12-30T02:04:45.016Z"
+  },
+  "native": {
+    "version": "0.4.0-rc.2",
+    "started": "2026-12-30T17:52:19.064Z",
+    "before": "github:gugewang76-ops/dsh-phaselens#6a0c55807b041c1e9b2200276dd57a206bad59cd",
+    "titles": [
+      {
+        "locale": "zh-CN",
+        "title": "相分离实验室 · PhaseLab",
+        "oneSidebar": true
+      },
+      {
+        "locale": "en-US",
+        "title": "相分离实验室 · PhaseLab",
+        "oneSidebar": true
+      }
+    ],
+    "after": "github:gugewang76-ops/dsh-phaselens#6a0c55807b041c1e9b2200276dd57a206bad59cd",
+    "ok": true,
+    "finished": "2026-12-30T17:52:30.882Z"
+  },
+  "fresh": {
+    "market": "dshmarket@1.89.3",
+    "host": "Windows DSH Desktop 0.4.0-rc.2",
+    "source": "Unmodified DSH Market defaults, no custom source",
+    "catalog": "public",
+    "started": "2026-12-30T17:51:36.191Z",
+    "searches": [
+      {
+        "word": "相分离实验室",
+        "found": true
+      },
+      {
+        "word": "LLPS",
+        "found": true
+      },
+      {
+        "word": "IDR",
+        "found": true
+      },
+      {
+        "word": "PhaseLab",
+        "found": true
+      },
+      {
+        "word": "metapredict",
+        "found": true
+      },
+      {
+        "word": "PSAP",
+        "found": true
+      },
+      {
+        "word": "无膜细胞器",
+        "found": true
+      },
+      {
+        "word": "catGRANULE",
+        "found": true
+      },
+      {
+        "word": "相分离",
+        "found": true
+      },
+      {
+        "word": "蛋白质",
+        "found": true
+      },
+      {
+        "word": "固有无序区",
+        "found": true
+      },
+      {
+        "word": "dsh-phaselens",
+        "found": true
+      },
+      {
+        "word": "液液相分离",
+        "found": true
+      },
+      {
+        "word": "凝聚体",
+        "found": true
+      },
+      {
+        "word": "FASTA",
+        "found": true
+      },
+      {
+        "word": "MLOsMetaDB",
+        "found": true
+      },
+      {
+        "word": "disorder",
+        "found": true
+      },
+      {
+        "word": "membraneless",
+        "found": true
+      },
+      {
+        "word": "相分离实验室 · PhaseLab",
+        "found": true
+      }
+    ],
+    "preview": [
+      {
+        "width": 303,
+        "height": 200,
+        "loaded": true
+      },
+      {
+        "width": 280,
+        "height": 200,
+        "loaded": true
+      },
+      {
+        "width": 294,
+        "height": 200,
+        "loaded": true
+      }
+    ],
+    "title": "相分离实验室 · PhaseLab",
+    "icon": [
+      {
+        "ok": true,
+        "width": 512
+      }
+    ],
+    "detailPreview": [
+      {
+        "width": 303,
+        "height": 200,
+        "loaded": true
+      },
+      {
+        "width": 280,
+        "height": 200,
+        "loaded": true
+      },
+      {
+        "width": 294,
+        "height": 200,
+        "loaded": true
+      },
+      {
+        "width": 454,
+        "height": 300,
+        "loaded": true
+      },
+      {
+        "width": 419,
+        "height": 300,
+        "loaded": true
+      },
+      {
+        "width": 441,
+        "height": 300,
+        "loaded": true
+      },
+      {
+        "width": 417,
+        "height": 300,
+        "loaded": true
+      },
+      {
+        "width": 415,
+        "height": 300,
+        "loaded": true
+      }
+    ],
+    "tarball": "https://github.com/gugewang76-ops/dsh-phaselens/releases/latest/download/dsh-phaselens.tgz",
+    "version": "0.2.0",
+    "installMs": 8927,
+    "region": {
+      "range": "140–342",
+      "length": 203,
+      "second": "412–466",
+      "cover": "55.4%",
+      "psap": "0.3025",
+      "zoomAndReset": true
+    },
+    "fus": "0.930",
+    "afterReload": "PhaseLab 0.2.0, G3BP1, 0.900",
+    "ok": true,
+    "finished": "2026-12-30T17:52:42.684Z",
+    "installed": {
+      "version": "0.2.0",
+      "source": "https://github.com/gugewang76-ops/dsh-phaselens/releases/latest/download/dsh-phaselens.tgz",
+      "singleEntry": true
+    }
+  },
+  "up10": {
+    "route": "public",
+    "version": "0.4.0-rc.2",
+    "started": "2026-12-30T17:52:50.624Z",
+    "current": "PhaseLens 0.1.0",
+    "market": "dshmarket@1.89.2",
+    "source": "Unmodified DSH Market default catalog",
+    "installedCard": "dsh-phaselens",
+    "detected": "0.2.0",
+    "releaseSeen": true,
+    "restartRequested": true,
+    "ms": 7192,
+    "updateDone": true,
+    "updateTime": "2026-12-30T17:53:04.595Z",
+    "installed": {
+      "from": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.0/dsh-phaselens-0.1.0.tgz",
+      "to": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.2.0/dsh-phaselens.tgz",
+      "version": "0.2.0",
+      "iconSHA256": "556b7c957aabc9cb2b23f0a889c90397b8ee138b1b4d6c9ccf7da9c7f67aa5e4",
+      "singlePatch": true
+    },
+    "oneSidebar": true,
+    "region": {
+      "range": "140–342",
+      "length": 203,
+      "second": "412–466",
+      "cover": "55.4%",
+      "psap": "0.3025",
+      "zoomAndReset": true
+    },
+    "fus": "0.930",
+    "afterReload": "PhaseLab 0.2.0, G3BP1, 0.900",
+    "afterRestartAndReload": true,
+    "manualCheck": true,
+    "latest": true,
+    "newTitle": "相分离实验室 · PhaseLab",
+    "installButtons": 0,
+    "ok": true,
+    "finished": "2026-12-30T17:53:32.369Z"
+  },
+  "up11": {
+    "route": "public",
+    "version": "0.4.0-rc.2",
+    "started": "2026-12-30T17:52:11.471Z",
+    "current": "PhaseLens 0.1.1",
+    "market": "dshmarket@1.89.3",
+    "source": "Unmodified DSH Market default catalog",
+    "installedCard": "dsh-phaselens",
+    "detected": "0.2.0",
+    "releaseSeen": true,
+    "restartRequested": true,
+    "ms": 7692,
+    "updateDone": true,
+    "updateTime": "2026-12-30T17:52:26.431Z",
+    "installed": {
+      "from": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.1.1/dsh-phaselens-0.1.1.tgz",
+      "to": "https://github.com/gugewang76-ops/dsh-phaselens/releases/download/v0.2.0/dsh-phaselens.tgz",
+      "version": "0.2.0",
+      "iconSHA256": "556b7c957aabc9cb2b23f0a889c90397b8ee138b1b4d6c9ccf7da9c7f67aa5e4",
+      "singlePatch": true
+    },
+    "oneSidebar": true,
+    "region": {
+      "range": "140–342",
+      "length": 203,
+      "second": "412–466",
+      "cover": "55.4%",
+      "psap": "0.3025",
+      "zoomAndReset": true
+    },
+    "fus": "0.930",
+    "afterReload": "PhaseLab 0.2.0, G3BP1, 0.900",
+    "afterRestartAndReload": true,
+    "manualCheck": true,
+    "latest": true,
+    "newTitle": "相分离实验室 · PhaseLab",
+    "installButtons": 0,
+    "ok": true,
+    "finished": "2026-12-30T17:52:54.852Z"
+  },
+  "release": {
+    "assets": [
+      {
+        "digest": "sha256:5f6b4ad04dcb571e267aa4b43cbecc56c12a5f19c89200ff860074ca9c11ef3a",
+        "name": "dsh-phaselens-0.2.0.tgz",
+        "size": 20653097
+      },
+      {
+        "digest": "sha256:5f6b4ad04dcb571e267aa4b43cbecc56c12a5f19c89200ff860074ca9c11ef3a",
+        "name": "dsh-phaselens.tgz",
+        "size": 20653097
+      },
+      {
+        "digest": "sha256:3e3825b8a0291d1bbe423e8873fef25f97b79973ad87d22b4f70bea4df53dc0c",
+        "name": "PhaseLab.html",
+        "size": 27624016
+      },
+      {
+        "digest": "sha256:f240625ddfcbc2a981367b6e633e15c46ac8bef39d7f4e3a03ab07979badcbd6",
+        "name": "SHA256SUMS.txt",
+        "size": 254
+      }
+    ],
+    "id": 501768095,
+    "tag_name": "v0.2.0"
+  },
+  "pictures": {
+    "01-search.png": "aa683cf7ac08f27ea63fbca0f63ccdf900d8e6dd4bd3f4f49194d58d3536efce",
+    "02-confirm.png": "f847047c48de48964dfa685952e430e4f73d1dbd314b8cda01f9aee8b58e646a",
+    "03-reload.png": "6227dd43dcb168d209cd98ebcd2014da6b1b6b0f0c1fc9a2c702e2972e62992f",
+    "04-sidebar.png": "afa80e268ee77f37c122bfaecc99dad6d3bf6202969ad3eeb3f6e1e5937076a8",
+    "05-existing.png": "089907c7af5f9a846c226a54b6b94bd1888a9556630aa4484ede0cd832fcae56",
+    "06-latest.png": "2869f5cdfd334e6308d1f2712bf32fcad1c981086b18b9484a754e460158f858",
+    "07-update.png": "d1b08d39775701346f9108555f016665869c10d6b10e246b228431770acebc1c",
+    "08-upgraded.png": "cc25d0b712c233bc8ac422f2865641184ac4004ca22d491d067ffc61a1f7e19e"
+  }
+}
