@@ -12,7 +12,8 @@ assert(Number.isSafeInteger(publishTimestamp)&&publishTimestamp>0&&publishTimest
 assert(pkg.dsh?.bundle&&!pkg.private&&pkg.name==='dsh-phaselens'&&pkg.author==='gugewang76-ops')
 // DSH Market accepts only HTTPS raster icons. Pin to the same immutable release as the plugin.
 const icon='https://raw.githubusercontent.com/gugewang76-ops/dsh-phaselens/'+commit+'/assets/icon.png'
-const title={zh:'相分离实验室 · PhaseLab',en:'PhaseLab · 相分离实验室'}
+const displayName='相分离实验室 · PhaseLab'
+const title={zh:displayName,en:displayName}
 const data={
  format:1,title:{zh:'相分离实验室 · 作者索引',en:'PhaseLab · Author index'},
  description:{zh:'由 gugewang76-ops 发布的相分离实验室 DSH 插件。',en:'Public PhaseLab releases by gugewang76-ops.'},

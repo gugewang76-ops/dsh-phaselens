@@ -37,7 +37,7 @@
       "name": "dsh-phaselens",
       "title": {
         "zh": "相分离实验室 · PhaseLab",
-        "en": "PhaseLab · 相分离实验室"
+        "en": "相分离实验室 · PhaseLab"
       },
       "description": {
         "zh": "相分离实验室 · PhaseLab，蛋白质无序区与生物分子相分离分析平台。用 metapredict 和 catGRANULE 2.0 在本地分析固有无序区（IDR）与液液相分离（LLPS）倾向，批量比较 FASTA，查看人源 PSAP 参考值、无膜细胞器和凝聚体成员。",
